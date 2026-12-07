@@ -1,0 +1,586 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://ppgi.ufal.br/ia/atividades.owl"
+         xmlns="http://ppgi.ufal.br/ia/atividades.owl#">
+
+<owl:Ontology rdf:about="http://ppgi.ufal.br/ia/atividades.owl"/>
+
+<owl:ObjectProperty rdf:about="#temObjetivo">
+  <rdfs:domain rdf:resource="#Usuario"/>
+  <rdfs:range rdf:resource="#Objetivo"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#temNivel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Usuario"/>
+  <rdfs:range rdf:resource="#NivelCondicionamento"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#temRestricao">
+  <rdfs:domain rdf:resource="#Usuario"/>
+  <rdfs:range rdf:resource="#RestricaoFisica"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#prefereLocal">
+  <rdfs:domain rdf:resource="#Usuario"/>
+  <rdfs:range rdf:resource="#Local"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#possuiEquipamento">
+  <rdfs:domain rdf:resource="#Usuario"/>
+  <rdfs:range rdf:resource="#Equipamento"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#praticaAtividade">
+  <rdfs:domain rdf:resource="#Usuario"/>
+  <rdfs:range rdf:resource="#Atividade"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#atendeObjetivo">
+  <rdfs:domain rdf:resource="#Atividade"/>
+  <rdfs:range rdf:resource="#Objetivo"/>
+  <owl:inverseOf rdf:resource="#objetivoAtendidoPor"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#objetivoAtendidoPor">
+  <rdfs:domain rdf:resource="#Objetivo"/>
+  <rdfs:range rdf:resource="#Atividade"/>
+  <owl:inverseOf rdf:resource="#atendeObjetivo"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#temImpacto">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Atividade"/>
+  <rdfs:range rdf:resource="#NivelImpacto"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#nivelMinimo">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Atividade"/>
+  <rdfs:range rdf:resource="#NivelCondicionamento"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#realizadaEm">
+  <rdfs:domain rdf:resource="#Atividade"/>
+  <rdfs:range rdf:resource="#Local"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#exigeEquipamento">
+  <rdfs:domain rdf:resource="#Atividade"/>
+  <rdfs:range rdf:resource="#Equipamento"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#contraindicadaPara">
+  <rdfs:domain rdf:resource="#Atividade"/>
+  <rdfs:range rdf:resource="#RestricaoFisica"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#combinaCom">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+  <rdfs:domain rdf:resource="#Atividade"/>
+  <rdfs:range rdf:resource="#Atividade"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#atividadeCandidata">
+  <rdfs:domain rdf:resource="#Usuario"/>
+  <rdfs:range rdf:resource="#Atividade"/>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#temObjetivo"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#objetivoAtendidoPor"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#nome">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#idade">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Usuario"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#duracaoMinutos">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Atividade"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#gastoCaloricoHora">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Atividade"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#custoMensal">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Atividade"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Usuario">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Atividade">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AtividadeAerobica">
+  <rdfs:subClassOf rdf:resource="#Atividade"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#atendeObjetivo"/>
+      <owl:hasValue rdf:resource="#MelhorarCondicionamento"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#AtividadeForca">
+  <rdfs:subClassOf rdf:resource="#Atividade"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#atendeObjetivo"/>
+      <owl:hasValue rdf:resource="#GanharForca"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#AtividadeFlexibilidade">
+  <rdfs:subClassOf rdf:resource="#Atividade"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#atendeObjetivo"/>
+      <owl:hasValue rdf:resource="#MelhorarFlexibilidade"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Objetivo">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NivelCondicionamento">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NivelImpacto">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Local">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LocalAberto">
+  <rdfs:subClassOf rdf:resource="#Local"/>
+  <owl:disjointWith rdf:resource="#LocalFechado"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LocalFechado">
+  <rdfs:subClassOf rdf:resource="#Local"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LocalAquatico">
+  <rdfs:subClassOf rdf:resource="#LocalFechado"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Equipamento">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RestricaoFisica">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RestricaoArticular">
+  <rdfs:subClassOf rdf:resource="#RestricaoFisica"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RestricaoCardiaca">
+  <rdfs:subClassOf rdf:resource="#RestricaoFisica"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AtividadeBaixoImpacto">
+  <rdfs:subClassOf rdf:resource="#Atividade"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Atividade"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#temImpacto"/>
+          <owl:hasValue rdf:resource="#Baixo"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#AtividadeAltoImpacto">
+  <rdfs:subClassOf rdf:resource="#Atividade"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Atividade"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#temImpacto"/>
+          <owl:hasValue rdf:resource="#Alto"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#contraindicadaPara"/>
+      <owl:hasValue rdf:resource="#LesaoJoelho"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#AtividadeAquatica">
+  <rdfs:subClassOf rdf:resource="#Atividade"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Atividade"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#realizadaEm"/>
+          <owl:someValuesFrom rdf:resource="#LocalAquatico"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#AtividadeParaIniciante">
+  <rdfs:subClassOf rdf:resource="#Atividade"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Atividade"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#nivelMinimo"/>
+          <owl:hasValue rdf:resource="#Iniciante"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#UsuarioIniciante">
+  <rdfs:subClassOf rdf:resource="#Usuario"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Usuario"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#temNivel"/>
+          <owl:hasValue rdf:resource="#Iniciante"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#UsuarioComRestricaoArticular">
+  <rdfs:subClassOf rdf:resource="#Usuario"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Usuario"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#temRestricao"/>
+          <owl:someValuesFrom rdf:resource="#RestricaoArticular"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#PerderPeso">
+  <rdf:type rdf:resource="#Objetivo"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GanharForca">
+  <rdf:type rdf:resource="#Objetivo"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MelhorarFlexibilidade">
+  <rdf:type rdf:resource="#Objetivo"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ReduzirEstresse">
+  <rdf:type rdf:resource="#Objetivo"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MelhorarCondicionamento">
+  <rdf:type rdf:resource="#Objetivo"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Iniciante">
+  <rdf:type rdf:resource="#NivelCondicionamento"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Intermediario">
+  <rdf:type rdf:resource="#NivelCondicionamento"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Avancado">
+  <rdf:type rdf:resource="#NivelCondicionamento"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Baixo">
+  <rdf:type rdf:resource="#NivelImpacto"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Alto">
+  <rdf:type rdf:resource="#NivelImpacto"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Parque">
+  <rdf:type rdf:resource="#LocalAberto"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Academia">
+  <rdf:type rdf:resource="#LocalFechado"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Piscina">
+  <rdf:type rdf:resource="#LocalAquatico"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Casa">
+  <rdf:type rdf:resource="#LocalFechado"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TenisCorrida">
+  <rdf:type rdf:resource="#Equipamento"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Bicicleta">
+  <rdf:type rdf:resource="#Equipamento"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Tapete">
+  <rdf:type rdf:resource="#Equipamento"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Halteres">
+  <rdf:type rdf:resource="#Equipamento"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LesaoJoelho">
+  <rdf:type rdf:resource="#RestricaoArticular"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hipertensao">
+  <rdf:type rdf:resource="#RestricaoCardiaca"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Corrida">
+  <rdf:type rdf:resource="#AtividadeAerobica"/>
+  <temImpacto rdf:resource="#Alto"/>
+  <nivelMinimo rdf:resource="#Intermediario"/>
+  <realizadaEm rdf:resource="#Parque"/>
+  <atendeObjetivo rdf:resource="#PerderPeso"/>
+  <exigeEquipamento rdf:resource="#TenisCorrida"/>
+  <combinaCom rdf:resource="#Alongamento"/>
+  <gastoCaloricoHora rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">600</gastoCaloricoHora>
+  <custoMensal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</custoMensal>
+  <duracaoMinutos rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</duracaoMinutos>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Caminhada">
+  <rdf:type rdf:resource="#AtividadeAerobica"/>
+  <temImpacto rdf:resource="#Baixo"/>
+  <nivelMinimo rdf:resource="#Iniciante"/>
+  <realizadaEm rdf:resource="#Parque"/>
+  <atendeObjetivo rdf:resource="#ReduzirEstresse"/>
+  <atendeObjetivo rdf:resource="#PerderPeso"/>
+  <exigeEquipamento rdf:resource="#TenisCorrida"/>
+  <gastoCaloricoHora rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">250</gastoCaloricoHora>
+  <custoMensal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</custoMensal>
+  <duracaoMinutos rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</duracaoMinutos>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ciclismo">
+  <rdf:type rdf:resource="#AtividadeAerobica"/>
+  <temImpacto rdf:resource="#Baixo"/>
+  <nivelMinimo rdf:resource="#Iniciante"/>
+  <realizadaEm rdf:resource="#Parque"/>
+  <atendeObjetivo rdf:resource="#PerderPeso"/>
+  <exigeEquipamento rdf:resource="#Bicicleta"/>
+  <gastoCaloricoHora rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">450</gastoCaloricoHora>
+  <custoMensal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</custoMensal>
+  <duracaoMinutos rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</duracaoMinutos>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Natacao">
+  <rdf:type rdf:resource="#AtividadeAerobica"/>
+  <temImpacto rdf:resource="#Baixo"/>
+  <nivelMinimo rdf:resource="#Iniciante"/>
+  <realizadaEm rdf:resource="#Piscina"/>
+  <atendeObjetivo rdf:resource="#ReduzirEstresse"/>
+  <atendeObjetivo rdf:resource="#PerderPeso"/>
+  <gastoCaloricoHora rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</gastoCaloricoHora>
+  <custoMensal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">120.0</custoMensal>
+  <duracaoMinutos rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</duracaoMinutos>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hidroginastica">
+  <rdf:type rdf:resource="#AtividadeAerobica"/>
+  <temImpacto rdf:resource="#Baixo"/>
+  <nivelMinimo rdf:resource="#Iniciante"/>
+  <realizadaEm rdf:resource="#Piscina"/>
+  <atendeObjetivo rdf:resource="#ReduzirEstresse"/>
+  <gastoCaloricoHora rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</gastoCaloricoHora>
+  <custoMensal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100.0</custoMensal>
+  <duracaoMinutos rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</duracaoMinutos>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Musculacao">
+  <rdf:type rdf:resource="#AtividadeForca"/>
+  <temImpacto rdf:resource="#Baixo"/>
+  <nivelMinimo rdf:resource="#Iniciante"/>
+  <realizadaEm rdf:resource="#Academia"/>
+  <atendeObjetivo rdf:resource="#PerderPeso"/>
+  <exigeEquipamento rdf:resource="#Halteres"/>
+  <combinaCom rdf:resource="#Caminhada"/>
+  <gastoCaloricoHora rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">350</gastoCaloricoHora>
+  <custoMensal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">90.0</custoMensal>
+  <duracaoMinutos rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</duracaoMinutos>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Crossfit">
+  <rdf:type rdf:resource="#AtividadeForca"/>
+  <temImpacto rdf:resource="#Alto"/>
+  <nivelMinimo rdf:resource="#Avancado"/>
+  <realizadaEm rdf:resource="#Academia"/>
+  <atendeObjetivo rdf:resource="#PerderPeso"/>
+  <atendeObjetivo rdf:resource="#MelhorarCondicionamento"/>
+  <gastoCaloricoHora rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">700</gastoCaloricoHora>
+  <custoMensal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">250.0</custoMensal>
+  <duracaoMinutos rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</duracaoMinutos>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Yoga">
+  <rdf:type rdf:resource="#AtividadeFlexibilidade"/>
+  <temImpacto rdf:resource="#Baixo"/>
+  <nivelMinimo rdf:resource="#Iniciante"/>
+  <realizadaEm rdf:resource="#Casa"/>
+  <realizadaEm rdf:resource="#Parque"/>
+  <atendeObjetivo rdf:resource="#ReduzirEstresse"/>
+  <exigeEquipamento rdf:resource="#Tapete"/>
+  <gastoCaloricoHora rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</gastoCaloricoHora>
+  <custoMensal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</custoMensal>
+  <duracaoMinutos rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</duracaoMinutos>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pilates">
+  <rdf:type rdf:resource="#AtividadeFlexibilidade"/>
+  <temImpacto rdf:resource="#Baixo"/>
+  <nivelMinimo rdf:resource="#Iniciante"/>
+  <realizadaEm rdf:resource="#Academia"/>
+  <atendeObjetivo rdf:resource="#GanharForca"/>
+  <gastoCaloricoHora rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">250</gastoCaloricoHora>
+  <custoMensal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">180.0</custoMensal>
+  <duracaoMinutos rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</duracaoMinutos>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Alongamento">
+  <rdf:type rdf:resource="#AtividadeFlexibilidade"/>
+  <temImpacto rdf:resource="#Baixo"/>
+  <nivelMinimo rdf:resource="#Iniciante"/>
+  <realizadaEm rdf:resource="#Casa"/>
+  <exigeEquipamento rdf:resource="#Tapete"/>
+  <gastoCaloricoHora rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">120</gastoCaloricoHora>
+  <custoMensal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</custoMensal>
+  <duracaoMinutos rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</duracaoMinutos>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ana">
+  <rdf:type rdf:resource="#Usuario"/>
+  <temNivel rdf:resource="#Iniciante"/>
+  <temObjetivo rdf:resource="#ReduzirEstresse"/>
+  <temObjetivo rdf:resource="#PerderPeso"/>
+  <temRestricao rdf:resource="#LesaoJoelho"/>
+  <prefereLocal rdf:resource="#Parque"/>
+  <possuiEquipamento rdf:resource="#Tapete"/>
+  <possuiEquipamento rdf:resource="#TenisCorrida"/>
+  <nome rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ana</nome>
+  <idade rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">52</idade>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Bruno">
+  <rdf:type rdf:resource="#Usuario"/>
+  <temNivel rdf:resource="#Avancado"/>
+  <temObjetivo rdf:resource="#GanharForca"/>
+  <temObjetivo rdf:resource="#MelhorarCondicionamento"/>
+  <prefereLocal rdf:resource="#Academia"/>
+  <possuiEquipamento rdf:resource="#Halteres"/>
+  <nome rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bruno</nome>
+  <idade rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">28</idade>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Carla">
+  <rdf:type rdf:resource="#Usuario"/>
+  <temNivel rdf:resource="#Intermediario"/>
+  <temObjetivo rdf:resource="#MelhorarFlexibilidade"/>
+  <temObjetivo rdf:resource="#MelhorarCondicionamento"/>
+  <prefereLocal rdf:resource="#Piscina"/>
+  <possuiEquipamento rdf:resource="#Tapete"/>
+  <nome rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Carla</nome>
+  <idade rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35</idade>
+</owl:NamedIndividual>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Baixo"/>
+    <rdf:Description rdf:about="#Alto"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Iniciante"/>
+    <rdf:Description rdf:about="#Intermediario"/>
+    <rdf:Description rdf:about="#Avancado"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#PerderPeso"/>
+    <rdf:Description rdf:about="#GanharForca"/>
+    <rdf:Description rdf:about="#MelhorarFlexibilidade"/>
+    <rdf:Description rdf:about="#ReduzirEstresse"/>
+    <rdf:Description rdf:about="#MelhorarCondicionamento"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Usuario"/>
+    <rdf:Description rdf:about="#Atividade"/>
+    <rdf:Description rdf:about="#Objetivo"/>
+    <rdf:Description rdf:about="#NivelCondicionamento"/>
+    <rdf:Description rdf:about="#NivelImpacto"/>
+    <rdf:Description rdf:about="#Local"/>
+    <rdf:Description rdf:about="#Equipamento"/>
+    <rdf:Description rdf:about="#RestricaoFisica"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>

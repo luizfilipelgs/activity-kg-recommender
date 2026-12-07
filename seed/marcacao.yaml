@@ -1,0 +1,86 @@
+# Marcação por palavra-chave das atividades do Compendium 2024.
+#
+# O Compendium não informa tipo, impacto, local nem equipamento. O gerador do seed
+# (scripts/gerar_seed.py) aplica estas regras sobre `categoria` e `descricao` e grava
+# o resultado como fato declarado com origem "marcacao" e a palavra que disparou (gatilho).
+#
+# Cada `palavras` é uma lista de expressões regulares (sem distinção de maiúsculas),
+# testadas a partir do início de uma palavra (\b é inserido antes de cada uma).
+# `exceto` descarta o casamento se alguma das expressões também casar.
+# `categorias` restringe a regra a essas categorias do Compendium.
+#
+# Precedência:
+#   - tipo:        acumula todas as regras que casarem; se nenhuma casar e a categoria não
+#                  tiver tipo padrão na taxonomia, usa `padrao`.
+#   - impacto:     a PRIMEIRA regra que casar vence (propriedade funcional); senão `padrao`.
+#   - local:       acumula (uma atividade pode ser feita em mais de um local); senão nenhum.
+#   - equipamento: acumula; senão nenhum.
+# Correções vão neste arquivo, nunca no código. Conflitos aparecem em seed/cobertura.md.
+
+recorte:
+  categorias:
+    - Sports
+    - Walking
+    - Water Activities
+    - Conditioning Exercise
+    - Running
+    - Winter Activities
+    - Bicycling
+    - Dancing
+
+# Tipo padrão por categoria vem da taxonomia (Classe da categoria SUBCLASSE_DE tipo).
+# Conditioning Exercise não tem tipo único: o tipo vem destas regras ou do padrão.
+tipo:
+  padrao: cls_aerobica
+  regras:
+    - classe: cls_flexibilidade
+      palavras: [yoga, pilates, stretching, tai chi]
+    - classe: cls_forca
+      palavras: [resistance, weight, calisthenics, kettle, squat]
+      exceto: ['ski poles']
+
+impacto:
+  padrao: imp_moderado
+  regras:
+    # Na água o impacto articular é baixo, mesmo em "Water jogging" / "Water running".
+    - valor: imp_baixo
+      categorias: [Water Activities]
+    - valor: imp_baixo
+      palavras: [low impact]
+    - valor: imp_alto
+      palavras: [running, jogging, jump, rope (skipping|jumping), skipping, trampoline, mini-tramp, high impact, burpee]
+    - valor: imp_baixo
+      categorias: [Bicycling]
+    - valor: imp_baixo
+      palavras: [swimming, aquatic, elliptical, rowing, yoga, pilates, stretching, walking, tai chi]
+
+local:
+  - valor: loc_piscina
+    palavras: [swimming, aquatic, 'water (aerobics|calisthenics|exercise|jogging|walking|running|polo|volleyball)']
+    exceto: ['swimming, lake', 'open water']
+  - valor: loc_academia
+    palavras: [stationary, treadmill, ergometer, 'class(es)?\b', health club, elliptical, gym, spin bike]
+  - valor: loc_parque
+    palavras: [hiking, backpacking, mountain, cross country, outdoor, trail, 'park\b']
+  - valor: loc_parque
+    categorias: [Walking, Running, Bicycling]
+    palavras: [for pleasure, leisure, jogging, self-selected]
+    exceto: [treadmill, stationary, indoor]
+  - valor: loc_casa
+    palavras: [home, video]
+
+equipamento:
+  - valor: eqp_bicicleta
+    palavras: [bicycl, bike]
+  - valor: eqp_esteira
+    palavras: [treadmill]
+  - valor: eqp_halteres
+    palavras: [kettle, 'weights?\b', 'resistance \(weight', free weight]
+    exceto: [body weight]
+  - valor: eqp_corda
+    palavras: [rope (skipping|jumping), jumping rope, battling ropes]
+  - valor: eqp_tapete
+    palavras: [yoga, pilates, 'mat\b']
+  - valor: eqp_esqui
+    palavras: ['ski(s|ing)?\b', ski ergometer, ski machine]
+    exceto: [jet ski, ski poles, 'skiing, water', water or wake]

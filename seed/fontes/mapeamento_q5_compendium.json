@@ -1,0 +1,21 @@
+{
+  "descricao": "Liga as 10 atividades da Q5 às equivalentes no 2024 Adult Compendium. Usado para dar histórico (PRATICA) a Ana, Bruno e Carla no perfil completo, levar o COMBINA_COM da Q5 para o Compendium e no experimento E7.",
+  "fonte": "Proposta de modelagem (equivalência por descrição)",
+  "atividades": {
+    "Corrida":        {"codigo": "12020"},
+    "Caminhada":      {"codigo": "17160"},
+    "Ciclismo":       {"codigo": "01010"},
+    "Natacao":        {"codigo": "18240"},
+    "Hidroginastica": {"codigo": "18355"},
+    "Musculacao":     {"codigo": "02054"},
+    "Crossfit":       {"codigo": "02040"},
+    "Yoga":           {"codigo": "02175"},
+    "Pilates":        {"codigo": "02105"},
+    "Alongamento":    {"codigo": "02101"}
+  },
+  "historico_ilustrativo": {
+    "Ana":   ["Caminhada", "Yoga"],
+    "Bruno": ["Musculacao", "Corrida"],
+    "Carla": ["Natacao", "Pilates"]
+  }
+}
