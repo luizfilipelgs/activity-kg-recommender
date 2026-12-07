@@ -51,7 +51,11 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+# A interface chega pela mesma origem (proxy do nginx em /api); CORS só para o Vite em desenvolvimento.
+# Sem autenticação (fora do escopo): as portas são publicadas apenas em 127.0.0.1 no docker-compose.
+CORS_ORIGENS = [o for o in os.getenv("CORS_ORIGENS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o]
+app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGENS, allow_methods=["GET", "POST", "DELETE"],
+                   allow_headers=["Content-Type"])
 
 
 # ---------------------------------------------------------------------------

@@ -12,8 +12,8 @@ services:
       NEO4J_server_memory_heap_max__size: 1G
       NEO4J_server_memory_pagecache_size: 512M
     ports:
-      - "7474:7474"
-      - "7687:7687"
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
     volumes:
       - neo4j_data:/data
       - ./export:/import
@@ -33,7 +33,7 @@ services:
       SEED_PERFIL: ${SEED_PERFIL:-completo}
       SEED_DIR: /seed
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - ./seed:/seed:ro
       - ./q5:/q5:ro
@@ -44,7 +44,7 @@ services:
   web:
     build: ./web
     ports:
-      - "3000:80"
+      - "127.0.0.1:${WEB_PORT:-3000}:80"
     depends_on:
       - api
 
