@@ -38,6 +38,12 @@ tipo:
     - classe: cls_forca
       palavras: [resistance, weight, calisthenics, kettle, squat]
       exceto: ['ski poles']
+    # Em Conditioning Exercise, exercícios com componente aeróbico também são Aeróbica
+    # (ex.: "Circuit training, including kettlebells, some aerobic movement" = Força + Aeróbica).
+    - classe: cls_aerobica
+      categorias: [Conditioning Exercise]
+      palavras: [aerobic, circuit, interval, boot camp, cardio, step, zumba, jazzercise, elliptical, rowing,
+                 ergometer, ski machine, rope skipping, jumping rope, shuttle running, calisthenics]
 
 impacto:
   padrao: imp_moderado
@@ -59,7 +65,8 @@ local:
     palavras: [swimming, aquatic, 'water (aerobics|calisthenics|exercise|jogging|walking|running|polo|volleyball)']
     exceto: ['swimming, lake', 'open water']
   - valor: loc_academia
-    palavras: [stationary, treadmill, ergometer, 'class(es)?\b', health club, elliptical, gym, spin bike]
+    palavras: [stationary, treadmill, ergometer, 'class(es)?\b', health club, elliptical, gym, spin bike,
+               'resistance \(weight', weight lifting, kettle, circuit training]
   - valor: loc_parque
     palavras: [hiking, backpacking, mountain, cross country, outdoor, trail, 'park\b']
   - valor: loc_parque

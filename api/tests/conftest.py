@@ -14,6 +14,7 @@ def _restaura_base():
     yield
     seed.reset(os.getenv("SEED_PERFIL", "completo"))
     motor.executar()
+    db.fechar()
 
 
 @pytest.fixture(scope="module")

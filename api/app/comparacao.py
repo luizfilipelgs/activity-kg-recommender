@@ -79,7 +79,7 @@ def deducoes_hermit(inferido: str | None = None, declarado: str | None = None) -
 
 def deducoes_kg() -> dict[tuple, dict]:
     linhas = db.consulta(
-        "MATCH (x)-[r {inferido:true}]->(y) WHERE type(r) <> 'SIMILAR_A' "
+        "MATCH (x)-[r {inferido:true}]->(y) WHERE type(r) <> 'SIMILAR_A' AND NOT coalesce(x.temporario, false) "
         "RETURN x.id AS de, type(r) AS tipo, y.id AS para, r.regra AS regra, r.via AS via, r.fonte AS fonte",
         nome="E2 inferências do KG")
     return {(l["de"], l["tipo"], l["para"]): l for l in linhas}

@@ -33,6 +33,13 @@ def driver():
     return _driver
 
 
+def fechar() -> None:
+    global _driver
+    if _driver is not None:
+        _driver.close()
+        _driver = None
+
+
 def aguardar(tentativas: int = 60, espera: float = 2.0) -> None:
     ultimo = None
     for _ in range(tentativas):

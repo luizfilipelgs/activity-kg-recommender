@@ -18,12 +18,12 @@ Atividades no recorte: **612** (248 grupos).
 | impacto | imp_alto | 82 |
 | impacto | imp_baixo | 222 |
 | impacto | imp_moderado | 308 |
-| local | (nenhum) | 453 |
-| local | loc_academia | 71 |
+| local | (nenhum) | 445 |
+| local | loc_academia | 79 |
 | local | loc_casa | 6 |
 | local | loc_parque | 43 |
 | local | loc_piscina | 41 |
-| tipo | cls_aerobica | 54 |
+| tipo | cls_aerobica | 66 |
 | tipo | cls_flexibilidade | 16 |
 | tipo | cls_forca | 21 |
 
@@ -44,6 +44,6 @@ Atividades sem tipo: **0**.
 
 ## Sem marcação
 
-- Sem local: 453 (não pontuam local preferido).
+- Sem local: 445 (não pontuam local preferido).
 - Sem equipamento: 489 (não sofrem penalidade de equipamento).
 - Sem impacto: 0 (padrão `imp_moderado`).

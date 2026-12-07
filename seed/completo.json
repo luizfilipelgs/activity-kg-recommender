@@ -9170,7 +9170,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "aerobic"
    }
   },
   {
@@ -9197,7 +9197,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "aerobic"
    }
   },
   {
@@ -9224,7 +9224,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "aerobic"
    }
   },
   {
@@ -9251,7 +9251,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "aerobic"
    }
   },
   {
@@ -9278,7 +9278,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "step"
    }
   },
   {
@@ -9314,7 +9314,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "aerobic"
    }
   },
   {
@@ -9341,7 +9341,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "aerobic"
    }
   },
   {
@@ -9369,6 +9369,15 @@
    "props": {
     "origem": "marcacao",
     "gatilho": "weight"
+   }
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_02007",
+   "para": "cls_aerobica",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "aerobic"
    }
   },
   {
@@ -9404,7 +9413,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "boot camp"
    }
   },
   {
@@ -9429,6 +9438,15 @@
    "tipo": "INSTANCIA_DE",
    "de": "atv_02020",
    "para": "cls_forca",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "calisthenics"
+   }
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_02020",
+   "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
     "gatilho": "calisthenics"
@@ -9471,6 +9489,15 @@
    }
   },
   {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_02022",
+   "para": "cls_aerobica",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "calisthenics"
+   }
+  },
+  {
    "tipo": "TEM_IMPACTO",
    "de": "atv_02022",
    "para": "imp_moderado",
@@ -9498,6 +9525,15 @@
    }
   },
   {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_02024",
+   "para": "cls_aerobica",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "calisthenics"
+   }
+  },
+  {
    "tipo": "TEM_IMPACTO",
    "de": "atv_02024",
    "para": "imp_moderado",
@@ -9519,6 +9555,15 @@
    "tipo": "INSTANCIA_DE",
    "de": "atv_02030",
    "para": "cls_forca",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "calisthenics"
+   }
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_02030",
+   "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
     "gatilho": "calisthenics"
@@ -9552,6 +9597,15 @@
    }
   },
   {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_02032",
+   "para": "cls_aerobica",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "circuit"
+   }
+  },
+  {
    "tipo": "TEM_IMPACTO",
    "de": "atv_02032",
    "para": "imp_moderado",
@@ -9561,6 +9615,15 @@
    }
   },
   {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_02032",
+   "para": "loc_academia",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "circuit training"
+   }
+  },
+  {
    "tipo": "INSTANCIA_DE",
    "de": "atv_02034",
    "para": "cls_cat_conditioning_exercise",
@@ -9575,7 +9638,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "circuit"
    }
   },
   {
@@ -9585,6 +9648,15 @@
    "props": {
     "origem": "marcacao",
     "gatilho": "(padrão)"
+   }
+  },
+  {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_02034",
+   "para": "loc_academia",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "circuit training"
    }
   },
   {
@@ -9602,7 +9674,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "circuit"
    }
   },
   {
@@ -9612,6 +9684,15 @@
    "props": {
     "origem": "marcacao",
     "gatilho": "(padrão)"
+   }
+  },
+  {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_02035",
+   "para": "loc_academia",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "circuit training"
    }
   },
   {
@@ -9633,12 +9714,30 @@
    }
   },
   {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_02040",
+   "para": "cls_aerobica",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "aerobic"
+   }
+  },
+  {
    "tipo": "TEM_IMPACTO",
    "de": "atv_02040",
    "para": "imp_moderado",
    "props": {
     "origem": "marcacao",
     "gatilho": "(padrão)"
+   }
+  },
+  {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_02040",
+   "para": "loc_academia",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "kettle"
    }
   },
   {
@@ -9692,7 +9791,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "elliptical"
    }
   },
   {
@@ -9728,7 +9827,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "elliptical"
    }
   },
   {
@@ -9777,6 +9876,15 @@
    }
   },
   {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_02050",
+   "para": "loc_academia",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "resistance (weight"
+   }
+  },
+  {
    "tipo": "EXIGE_EQUIPAMENTO",
    "de": "atv_02050",
    "para": "eqp_halteres",
@@ -9813,6 +9921,15 @@
    }
   },
   {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_02052",
+   "para": "loc_academia",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "resistance (weight"
+   }
+  },
+  {
    "tipo": "EXIGE_EQUIPAMENTO",
    "de": "atv_02052",
    "para": "eqp_halteres",
@@ -9849,6 +9966,15 @@
    }
   },
   {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_02054",
+   "para": "loc_academia",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "resistance (weight"
+   }
+  },
+  {
    "tipo": "EXIGE_EQUIPAMENTO",
    "de": "atv_02054",
    "para": "eqp_halteres",
@@ -9873,6 +9999,15 @@
    "props": {
     "origem": "marcacao",
     "gatilho": "resistance"
+   }
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_02055",
+   "para": "cls_aerobica",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "circuit"
    }
   },
   {
@@ -9963,6 +10098,15 @@
    "props": {
     "origem": "marcacao",
     "gatilho": "(padrão)"
+   }
+  },
+  {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_02058",
+   "para": "loc_academia",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "kettle"
    }
   },
   {
@@ -10142,7 +10286,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "ergometer"
    }
   },
   {
@@ -10187,7 +10331,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "rope skipping"
    }
   },
   {
@@ -10223,7 +10367,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "jumping rope"
    }
   },
   {
@@ -10259,7 +10403,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "rowing"
    }
   },
   {
@@ -10295,7 +10439,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "rowing"
    }
   },
   {
@@ -10331,7 +10475,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "rowing"
    }
   },
   {
@@ -10367,7 +10511,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "rowing"
    }
   },
   {
@@ -10403,7 +10547,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "rowing"
    }
   },
   {
@@ -10439,7 +10583,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "shuttle running"
    }
   },
   {
@@ -10466,7 +10610,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "ski machine"
    }
   },
   {
@@ -10502,7 +10646,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "ergometer"
    }
   },
   {
@@ -10556,7 +10700,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "ergometer"
    }
   },
   {
@@ -10637,7 +10781,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "jazzercise"
    }
   },
   {
@@ -10835,7 +10979,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "aerobic"
    }
   },
   {
@@ -10925,7 +11069,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "ergometer"
    }
   },
   {
@@ -10961,7 +11105,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "ergometer"
    }
   },
   {
@@ -11006,7 +11150,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "ergometer"
    }
   },
   {
@@ -11051,7 +11195,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "ergometer"
    }
   },
   {
@@ -11142,6 +11286,15 @@
    "props": {
     "origem": "marcacao",
     "gatilho": "calisthenics"
+   }
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_02120",
+   "para": "cls_aerobica",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "aerobic"
    }
   },
   {
@@ -11253,6 +11406,15 @@
    }
   },
   {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_02143",
+   "para": "cls_aerobica",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "cardio"
+   }
+  },
+  {
    "tipo": "TEM_IMPACTO",
    "de": "atv_02143",
    "para": "imp_moderado",
@@ -11289,6 +11451,15 @@
    }
   },
   {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_02145",
+   "para": "cls_aerobica",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "cardio"
+   }
+  },
+  {
    "tipo": "TEM_IMPACTO",
    "de": "atv_02145",
    "para": "imp_moderado",
@@ -11663,7 +11834,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "interval"
    }
   },
   {
@@ -11691,6 +11862,15 @@
    "props": {
     "origem": "marcacao",
     "gatilho": "squat"
+   }
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_02214",
+   "para": "cls_aerobica",
+   "props": {
+    "origem": "marcacao",
+    "gatilho": "interval"
    }
   },
   {
@@ -11924,7 +12104,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "zumba"
    }
   },
   {
@@ -11960,7 +12140,7 @@
    "para": "cls_aerobica",
    "props": {
     "origem": "marcacao",
-    "gatilho": "(padrão)"
+    "gatilho": "zumba"
    }
   },
   {
@@ -22383,7 +22563,7 @@
   {
    "tipo": "PRATICA",
    "de": "usr_sint_0002",
-   "para": "atv_15110",
+   "para": "atv_15670",
    "props": {
     "fonte": "ficticio"
    }
@@ -22534,7 +22714,7 @@
   {
    "tipo": "PRATICA",
    "de": "usr_sint_0004",
-   "para": "atv_18240",
+   "para": "atv_02150",
    "props": {
     "fonte": "ficticio"
    }
@@ -22702,14 +22882,6 @@
   {
    "tipo": "PRATICA",
    "de": "usr_sint_0007",
-   "para": "atv_15110",
-   "props": {
-    "fonte": "ficticio"
-   }
-  },
-  {
-   "tipo": "PRATICA",
-   "de": "usr_sint_0007",
    "para": "atv_15670",
    "props": {
     "fonte": "ficticio"
@@ -22718,7 +22890,15 @@
   {
    "tipo": "PRATICA",
    "de": "usr_sint_0007",
-   "para": "atv_17200",
+   "para": "atv_15720",
+   "props": {
+    "fonte": "ficticio"
+   }
+  },
+  {
+   "tipo": "PRATICA",
+   "de": "usr_sint_0007",
+   "para": "atv_17082",
    "props": {
     "fonte": "ficticio"
    }
@@ -22804,7 +22984,7 @@
   {
    "tipo": "PRATICA",
    "de": "usr_sint_0009",
-   "para": "atv_02310",
+   "para": "atv_02005",
    "props": {
     "fonte": "ficticio"
    }
@@ -22828,7 +23008,7 @@
   {
    "tipo": "PRATICA",
    "de": "usr_sint_0009",
-   "para": "atv_15610",
+   "para": "atv_02022",
    "props": {
     "fonte": "ficticio"
    }
@@ -23531,7 +23711,7 @@
   {
    "tipo": "PRATICA",
    "de": "usr_sint_0019",
-   "para": "atv_15670",
+   "para": "atv_15720",
    "props": {
     "fonte": "ficticio"
    }
@@ -23539,7 +23719,7 @@
   {
    "tipo": "PRATICA",
    "de": "usr_sint_0019",
-   "para": "atv_15110",
+   "para": "atv_03042",
    "props": {
     "fonte": "ficticio"
    }
