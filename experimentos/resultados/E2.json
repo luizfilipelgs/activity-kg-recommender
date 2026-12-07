@@ -1,0 +1,786 @@
+{
+ "hermit_total": 59,
+ "kg_total": 62,
+ "iguais": 59,
+ "fatos_iguais": [
+  {
+   "de": "atv_q5_alongamento",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_melhorar_flexibilidade",
+   "regra": "R3",
+   "via": "AtividadeFlexibilidade",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_alongamento",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_baixo_impacto",
+   "regra": "R1",
+   "via": "TEM_IMPACTO Baixo",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_alongamento",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_para_iniciante",
+   "regra": "R1",
+   "via": "NIVEL_MINIMO Iniciante",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_caminhada",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_melhorar_condicionamento",
+   "regra": "R3",
+   "via": "AtividadeAerobica",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_caminhada",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_baixo_impacto",
+   "regra": "R1",
+   "via": "TEM_IMPACTO Baixo",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_caminhada",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_para_iniciante",
+   "regra": "R1",
+   "via": "NIVEL_MINIMO Iniciante",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_ciclismo",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_melhorar_condicionamento",
+   "regra": "R3",
+   "via": "AtividadeAerobica",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_ciclismo",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_baixo_impacto",
+   "regra": "R1",
+   "via": "TEM_IMPACTO Baixo",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_ciclismo",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_para_iniciante",
+   "regra": "R1",
+   "via": "NIVEL_MINIMO Iniciante",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_corrida",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_melhorar_condicionamento",
+   "regra": "R3",
+   "via": "AtividadeAerobica",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_corrida",
+   "tipo": "CONTRAINDICADA_PARA",
+   "para": "res_lesao_joelho",
+   "regra": "R3",
+   "via": "AtividadeAltoImpacto",
+   "fonte": "Q5 (ilustrativa)"
+  },
+  {
+   "de": "atv_q5_corrida",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_alto_impacto",
+   "regra": "R1",
+   "via": "TEM_IMPACTO Alto",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_crossfit",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_ganhar_forca",
+   "regra": "R3",
+   "via": "AtividadeForca",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_crossfit",
+   "tipo": "CONTRAINDICADA_PARA",
+   "para": "res_lesao_joelho",
+   "regra": "R3",
+   "via": "AtividadeAltoImpacto",
+   "fonte": "Q5 (ilustrativa)"
+  },
+  {
+   "de": "atv_q5_crossfit",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_alto_impacto",
+   "regra": "R1",
+   "via": "TEM_IMPACTO Alto",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_hidroginastica",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_melhorar_condicionamento",
+   "regra": "R3",
+   "via": "AtividadeAerobica",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_hidroginastica",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_aquatica",
+   "regra": "R1",
+   "via": "REALIZADA_EM Piscina (LocalAquatico)",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_hidroginastica",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_baixo_impacto",
+   "regra": "R1",
+   "via": "TEM_IMPACTO Baixo",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_hidroginastica",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_para_iniciante",
+   "regra": "R1",
+   "via": "NIVEL_MINIMO Iniciante",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_musculacao",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_ganhar_forca",
+   "regra": "R3",
+   "via": "AtividadeForca",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_musculacao",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_baixo_impacto",
+   "regra": "R1",
+   "via": "TEM_IMPACTO Baixo",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_musculacao",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_para_iniciante",
+   "regra": "R1",
+   "via": "NIVEL_MINIMO Iniciante",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_natacao",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_melhorar_condicionamento",
+   "regra": "R3",
+   "via": "AtividadeAerobica",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_natacao",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_aquatica",
+   "regra": "R1",
+   "via": "REALIZADA_EM Piscina (LocalAquatico)",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_natacao",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_baixo_impacto",
+   "regra": "R1",
+   "via": "TEM_IMPACTO Baixo",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_natacao",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_para_iniciante",
+   "regra": "R1",
+   "via": "NIVEL_MINIMO Iniciante",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_pilates",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_melhorar_flexibilidade",
+   "regra": "R3",
+   "via": "AtividadeFlexibilidade",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_pilates",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_baixo_impacto",
+   "regra": "R1",
+   "via": "TEM_IMPACTO Baixo",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_pilates",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_para_iniciante",
+   "regra": "R1",
+   "via": "NIVEL_MINIMO Iniciante",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_yoga",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_melhorar_flexibilidade",
+   "regra": "R3",
+   "via": "AtividadeFlexibilidade",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_yoga",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_baixo_impacto",
+   "regra": "R1",
+   "via": "TEM_IMPACTO Baixo",
+   "fonte": "Q5"
+  },
+  {
+   "de": "atv_q5_yoga",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_para_iniciante",
+   "regra": "R1",
+   "via": "NIVEL_MINIMO Iniciante",
+   "fonte": "Q5"
+  },
+  {
+   "de": "usr_ana",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_caminhada",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Perder peso, Reduzir estresse ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_ana",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_ciclismo",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Perder peso ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_ana",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_corrida",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Perder peso ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_ana",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_crossfit",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Perder peso ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_ana",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_hidroginastica",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Reduzir estresse ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_ana",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_musculacao",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Perder peso ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_ana",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_natacao",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Perder peso, Reduzir estresse ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_ana",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_yoga",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Reduzir estresse ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_ana",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_usuario_com_restricao_articular",
+   "regra": "R1",
+   "via": "TEM_RESTRICAO Lesão no joelho (RestricaoArticular)",
+   "fonte": "Q5"
+  },
+  {
+   "de": "usr_ana",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_usuario_iniciante",
+   "regra": "R1",
+   "via": "TEM_NIVEL Iniciante",
+   "fonte": "Q5"
+  },
+  {
+   "de": "usr_bruno",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_caminhada",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Melhorar condicionamento ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_bruno",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_ciclismo",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Melhorar condicionamento ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_bruno",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_corrida",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Melhorar condicionamento ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_bruno",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_crossfit",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Ganhar força, Melhorar condicionamento ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_bruno",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_hidroginastica",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Melhorar condicionamento ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_bruno",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_musculacao",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Ganhar força ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_bruno",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_natacao",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Melhorar condicionamento ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_bruno",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_pilates",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Ganhar força ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_carla",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_alongamento",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Melhorar flexibilidade ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_carla",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_caminhada",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Melhorar condicionamento ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_carla",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_ciclismo",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Melhorar condicionamento ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_carla",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_corrida",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Melhorar condicionamento ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_carla",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_crossfit",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Melhorar condicionamento ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_carla",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_hidroginastica",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Melhorar condicionamento ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_carla",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_natacao",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Melhorar condicionamento ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_carla",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_pilates",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Melhorar flexibilidade ← ATENDE_OBJETIVO",
+   "fonte": null
+  },
+  {
+   "de": "usr_carla",
+   "tipo": "CANDIDATA",
+   "para": "atv_q5_yoga",
+   "regra": "R5",
+   "via": "TEM_OBJETIVO Melhorar flexibilidade ← ATENDE_OBJETIVO",
+   "fonte": null
+  }
+ ],
+ "so_hermit": [],
+ "so_kg": [],
+ "implicitas_no_hermit": [
+  {
+   "de": "atv_q5_alongamento",
+   "tipo": "COMBINA_COM",
+   "para": "atv_q5_corrida",
+   "regra": "R4",
+   "via": "Corrida COMBINA_COM Alongamento",
+   "fonte": null,
+   "motivo": "simetria de combinaCom (o HermiT deduz, mas o Owlready2 não grava a aresta inversa)"
+  },
+  {
+   "de": "atv_q5_caminhada",
+   "tipo": "COMBINA_COM",
+   "para": "atv_q5_musculacao",
+   "regra": "R4",
+   "via": "Musculação COMBINA_COM Caminhada",
+   "fonte": null,
+   "motivo": "simetria de combinaCom (o HermiT deduz, mas o Owlready2 não grava a aresta inversa)"
+  },
+  {
+   "de": "loc_piscina",
+   "tipo": "INSTANCIA_DE",
+   "para": "cls_local_fechado",
+   "regra": "R2",
+   "via": "LocalAquatico",
+   "fonte": null,
+   "motivo": "tipo herdado pela hierarquia (o HermiT deduz, mas o Owlready2 só grava tipos diretos)"
+  }
+ ],
+ "ignorados_owl": [
+  {
+   "de": "MelhorarCondicionamento",
+   "propriedade": "objetivoAtendidoPor",
+   "para": "Ciclismo",
+   "motivo": "propriedade inversa — dispensável no grafo (percorrido nos dois sentidos)"
+  },
+  {
+   "de": "MelhorarCondicionamento",
+   "propriedade": "objetivoAtendidoPor",
+   "para": "Caminhada",
+   "motivo": "propriedade inversa — dispensável no grafo (percorrido nos dois sentidos)"
+  },
+  {
+   "de": "MelhorarCondicionamento",
+   "propriedade": "objetivoAtendidoPor",
+   "para": "Natacao",
+   "motivo": "propriedade inversa — dispensável no grafo (percorrido nos dois sentidos)"
+  },
+  {
+   "de": "GanharForca",
+   "propriedade": "objetivoAtendidoPor",
+   "para": "Crossfit",
+   "motivo": "propriedade inversa — dispensável no grafo (percorrido nos dois sentidos)"
+  },
+  {
+   "de": "GanharForca",
+   "propriedade": "objetivoAtendidoPor",
+   "para": "Musculacao",
+   "motivo": "propriedade inversa — dispensável no grafo (percorrido nos dois sentidos)"
+  },
+  {
+   "de": "MelhorarFlexibilidade",
+   "propriedade": "objetivoAtendidoPor",
+   "para": "Yoga",
+   "motivo": "propriedade inversa — dispensável no grafo (percorrido nos dois sentidos)"
+  },
+  {
+   "de": "MelhorarFlexibilidade",
+   "propriedade": "objetivoAtendidoPor",
+   "para": "Alongamento",
+   "motivo": "propriedade inversa — dispensável no grafo (percorrido nos dois sentidos)"
+  },
+  {
+   "de": "MelhorarFlexibilidade",
+   "propriedade": "objetivoAtendidoPor",
+   "para": "Pilates",
+   "motivo": "propriedade inversa — dispensável no grafo (percorrido nos dois sentidos)"
+  },
+  {
+   "de": "MelhorarCondicionamento",
+   "propriedade": "objetivoAtendidoPor",
+   "para": "Corrida",
+   "motivo": "propriedade inversa — dispensável no grafo (percorrido nos dois sentidos)"
+  },
+  {
+   "de": "MelhorarCondicionamento",
+   "propriedade": "objetivoAtendidoPor",
+   "para": "Hidroginastica",
+   "motivo": "propriedade inversa — dispensável no grafo (percorrido nos dois sentidos)"
+  }
+ ],
+ "trace": {
+  "quando": "2026-12-07T23:44:00+00:00",
+  "usuario": null,
+  "limiar": 0.2,
+  "removidas_antes": 0,
+  "iteracoes": 2,
+  "ponto_fixo": true,
+  "total_criados": 62,
+  "ms_total": 112.12,
+  "por_regra": {
+   "R1": {
+    "criados": 22,
+    "ms": 40.34
+   },
+   "R2": {
+    "criados": 1,
+    "ms": 9.85
+   },
+   "R3": {
+    "criados": 12,
+    "ms": 29.4
+   },
+   "R4": {
+    "criados": 2,
+    "ms": 7.29
+   },
+   "R5": {
+    "criados": 25,
+    "ms": 13.24
+   },
+   "R6": {
+    "criados": 0,
+    "ms": 7.1
+   }
+  },
+  "passos": [
+   {
+    "iteracao": 1,
+    "regra": "R1",
+    "comando": "R1a",
+    "nome": "Classes definidas",
+    "criados": 19,
+    "ms": 11.08
+   },
+   {
+    "iteracao": 1,
+    "regra": "R1",
+    "comando": "R1b",
+    "nome": "Classes definidas",
+    "criados": 3,
+    "ms": 7.65
+   },
+   {
+    "iteracao": 1,
+    "regra": "R1",
+    "comando": "R1c",
+    "nome": "Classes definidas",
+    "criados": 0,
+    "ms": 3.18
+   },
+   {
+    "iteracao": 1,
+    "regra": "R1",
+    "comando": "R1d",
+    "nome": "Classes definidas",
+    "criados": 0,
+    "ms": 2.66
+   },
+   {
+    "iteracao": 1,
+    "regra": "R2",
+    "comando": "R2",
+    "nome": "Herança",
+    "criados": 1,
+    "ms": 6.5
+   },
+   {
+    "iteracao": 1,
+    "regra": "R3",
+    "comando": "R3a",
+    "nome": "Conhecimento de classe",
+    "criados": 10,
+    "ms": 11.72
+   },
+   {
+    "iteracao": 1,
+    "regra": "R3",
+    "comando": "R3b",
+    "nome": "Conhecimento de classe",
+    "criados": 2,
+    "ms": 6.2
+   },
+   {
+    "iteracao": 1,
+    "regra": "R3",
+    "comando": "R3c",
+    "nome": "Conhecimento de classe",
+    "criados": 0,
+    "ms": 3.25
+   },
+   {
+    "iteracao": 1,
+    "regra": "R4",
+    "comando": "R4",
+    "nome": "Simetria",
+    "criados": 2,
+    "ms": 4.75
+   },
+   {
+    "iteracao": 1,
+    "regra": "R5",
+    "comando": "R5",
+    "nome": "Cadeia (CANDIDATA)",
+    "criados": 25,
+    "ms": 10.55
+   },
+   {
+    "iteracao": 1,
+    "regra": "R6",
+    "comando": "R6",
+    "nome": "Similaridade (Jaccard)",
+    "criados": 0,
+    "ms": 4.03
+   },
+   {
+    "iteracao": 2,
+    "regra": "R1",
+    "comando": "R1a",
+    "nome": "Classes definidas",
+    "criados": 0,
+    "ms": 4.63
+   },
+   {
+    "iteracao": 2,
+    "regra": "R1",
+    "comando": "R1b",
+    "nome": "Classes definidas",
+    "criados": 0,
+    "ms": 3.72
+   },
+   {
+    "iteracao": 2,
+    "regra": "R1",
+    "comando": "R1c",
+    "nome": "Classes definidas",
+    "criados": 0,
+    "ms": 2.9
+   },
+   {
+    "iteracao": 2,
+    "regra": "R1",
+    "comando": "R1d",
+    "nome": "Classes definidas",
+    "criados": 0,
+    "ms": 4.52
+   },
+   {
+    "iteracao": 2,
+    "regra": "R2",
+    "comando": "R2",
+    "nome": "Herança",
+    "criados": 0,
+    "ms": 3.35
+   },
+   {
+    "iteracao": 2,
+    "regra": "R3",
+    "comando": "R3a",
+    "nome": "Conhecimento de classe",
+    "criados": 0,
+    "ms": 2.78
+   },
+   {
+    "iteracao": 2,
+    "regra": "R3",
+    "comando": "R3b",
+    "nome": "Conhecimento de classe",
+    "criados": 0,
+    "ms": 3.11
+   },
+   {
+    "iteracao": 2,
+    "regra": "R3",
+    "comando": "R3c",
+    "nome": "Conhecimento de classe",
+    "criados": 0,
+    "ms": 2.34
+   },
+   {
+    "iteracao": 2,
+    "regra": "R4",
+    "comando": "R4",
+    "nome": "Simetria",
+    "criados": 0,
+    "ms": 2.54
+   },
+   {
+    "iteracao": 2,
+    "regra": "R5",
+    "comando": "R5",
+    "nome": "Cadeia (CANDIDATA)",
+    "criados": 0,
+    "ms": 2.69
+   },
+   {
+    "iteracao": 2,
+    "regra": "R6",
+    "comando": "R6",
+    "nome": "Similaridade (Jaccard)",
+    "criados": 0,
+    "ms": 3.07
+   }
+  ]
+ }
+}

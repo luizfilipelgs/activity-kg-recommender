@@ -1,0 +1,169 @@
+{
+ "usuarios": [
+  {
+   "usuario": "usr_ana",
+   "q5": [
+    [
+     "Caminhada",
+     5
+    ],
+    [
+     "Natação",
+     4
+    ],
+    [
+     "Yoga",
+     3
+    ]
+   ],
+   "kg": [
+    [
+     "Caminhada",
+     5
+    ],
+    [
+     "Natação",
+     4
+    ],
+    [
+     "Yoga",
+     3
+    ]
+   ],
+   "iguais": true,
+   "componentes": [
+    {
+     "similares": 0,
+     "objetivos": 4,
+     "equipamento": 0,
+     "combina": 0,
+     "local": 1
+    },
+    {
+     "similares": 0,
+     "objetivos": 4,
+     "equipamento": 0,
+     "combina": 0,
+     "local": 0
+    },
+    {
+     "similares": 0,
+     "objetivos": 2,
+     "equipamento": 0,
+     "combina": 0,
+     "local": 1
+    }
+   ]
+  },
+  {
+   "usuario": "usr_bruno",
+   "q5": [
+    [
+     "Crossfit",
+     5
+    ],
+    [
+     "Musculação",
+     3
+    ],
+    [
+     "Pilates",
+     3
+    ]
+   ],
+   "kg": [
+    [
+     "Crossfit",
+     5
+    ],
+    [
+     "Musculação",
+     3
+    ],
+    [
+     "Pilates",
+     3
+    ]
+   ],
+   "iguais": true,
+   "componentes": [
+    {
+     "similares": 0,
+     "objetivos": 4,
+     "equipamento": 0,
+     "combina": 0,
+     "local": 1
+    },
+    {
+     "similares": 0,
+     "objetivos": 2,
+     "equipamento": 0,
+     "combina": 0,
+     "local": 1
+    },
+    {
+     "similares": 0,
+     "objetivos": 2,
+     "equipamento": 0,
+     "combina": 0,
+     "local": 1
+    }
+   ]
+  },
+  {
+   "usuario": "usr_carla",
+   "q5": [
+    [
+     "Hidroginástica",
+     3
+    ],
+    [
+     "Natação",
+     3
+    ],
+    [
+     "Alongamento",
+     2
+    ]
+   ],
+   "kg": [
+    [
+     "Hidroginástica",
+     3
+    ],
+    [
+     "Natação",
+     3
+    ],
+    [
+     "Alongamento",
+     2
+    ]
+   ],
+   "iguais": true,
+   "componentes": [
+    {
+     "similares": 0,
+     "objetivos": 2,
+     "equipamento": 0,
+     "combina": 0,
+     "local": 1
+    },
+    {
+     "similares": 0,
+     "objetivos": 2,
+     "equipamento": 0,
+     "combina": 0,
+     "local": 1
+    },
+    {
+     "similares": 0,
+     "objetivos": 2,
+     "equipamento": 0,
+     "combina": 0,
+     "local": 0
+    }
+   ]
+  }
+ ]
+}

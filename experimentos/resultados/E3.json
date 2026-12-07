@@ -1,0 +1,250 @@
+{
+ "kg": [
+  {
+   "etapa": "só MET/categoria/descrição",
+   "motor_ms": 265.53,
+   "criados": 27,
+   "fatos": [
+    {
+     "de": "atv_E3001",
+     "de_nome": "Trail running, moderate pace, outdoor",
+     "tipo": "INSTANCIA_DE",
+     "para": "cls_vigorosa",
+     "para_nome": "AtividadeVigorosa",
+     "regra": "R1",
+     "iteracao": 1,
+     "via": "met=8.3",
+     "fonte": "Compendium 2024",
+     "jaccard": null
+    },
+    {
+     "de": "atv_E3001",
+     "de_nome": "Trail running, moderate pace, outdoor",
+     "tipo": "INSTANCIA_DE",
+     "para": "cls_aerobica",
+     "para_nome": "AtividadeAerobica",
+     "regra": "R2",
+     "iteracao": 1,
+     "via": "Running",
+     "fonte": null,
+     "jaccard": null
+    },
+    {
+     "de": "atv_E3001",
+     "de_nome": "Trail running, moderate pace, outdoor",
+     "tipo": "NIVEL_MINIMO",
+     "para": "niv_intermediario",
+     "para_nome": "Intermediário",
+     "regra": "R3",
+     "iteracao": 1,
+     "via": "AtividadeVigorosa",
+     "fonte": "modelagem",
+     "jaccard": null
+    },
+    {
+     "de": "atv_E3001",
+     "de_nome": "Trail running, moderate pace, outdoor",
+     "tipo": "ATENDE_OBJETIVO",
+     "para": "obj_perder_peso",
+     "para_nome": "Perder peso",
+     "regra": "R3",
+     "iteracao": 1,
+     "via": "AtividadeVigorosa",
+     "fonte": "modelagem",
+     "jaccard": null
+    },
+    {
+     "de": "atv_E3001",
+     "de_nome": "Trail running, moderate pace, outdoor",
+     "tipo": "INSTANCIA_DE",
+     "para": "cls_cardio",
+     "para_nome": "AtividadeCardio",
+     "regra": "R1",
+     "iteracao": 2,
+     "via": "AtividadeAerobica e met=8.3",
+     "fonte": "OMS 2020",
+     "jaccard": null
+    },
+    {
+     "de": "atv_E3001",
+     "de_nome": "Trail running, moderate pace, outdoor",
+     "tipo": "ATENDE_OBJETIVO",
+     "para": "obj_melhorar_condicionamento",
+     "para_nome": "Melhorar condicionamento",
+     "regra": "R3",
+     "iteracao": 2,
+     "via": "AtividadeCardio",
+     "fonte": "OMS 2020",
+     "jaccard": null
+    }
+   ],
+   "v5": [
+    {
+     "no": "atv_E3001",
+     "nome": "Trail running, moderate pace, outdoor",
+     "faltando": [
+      "sem impacto"
+     ]
+    }
+   ]
+  },
+  {
+   "etapa": "com marcação",
+   "marcacao": {
+    "tipo": [],
+    "impacto": [
+     "imp_alto",
+     "running"
+    ],
+    "local": [
+     [
+      "loc_parque",
+      "outdoor"
+     ]
+    ],
+    "equipamento": []
+   },
+   "motor_ms": 216.53,
+   "criados": 2,
+   "fatos": [
+    {
+     "de": "atv_E3001",
+     "de_nome": "Trail running, moderate pace, outdoor",
+     "tipo": "INSTANCIA_DE",
+     "para": "cls_alto_impacto",
+     "para_nome": "AtividadeAltoImpacto",
+     "regra": "R1",
+     "iteracao": 1,
+     "via": "TEM_IMPACTO Alto",
+     "fonte": "Q5",
+     "jaccard": null
+    },
+    {
+     "de": "atv_E3001",
+     "de_nome": "Trail running, moderate pace, outdoor",
+     "tipo": "INSTANCIA_DE",
+     "para": "cls_vigorosa",
+     "para_nome": "AtividadeVigorosa",
+     "regra": "R1",
+     "iteracao": 1,
+     "via": "met=8.3",
+     "fonte": "Compendium 2024",
+     "jaccard": null
+    },
+    {
+     "de": "atv_E3001",
+     "de_nome": "Trail running, moderate pace, outdoor",
+     "tipo": "INSTANCIA_DE",
+     "para": "cls_aerobica",
+     "para_nome": "AtividadeAerobica",
+     "regra": "R2",
+     "iteracao": 1,
+     "via": "Running",
+     "fonte": null,
+     "jaccard": null
+    },
+    {
+     "de": "atv_E3001",
+     "de_nome": "Trail running, moderate pace, outdoor",
+     "tipo": "NIVEL_MINIMO",
+     "para": "niv_intermediario",
+     "para_nome": "Intermediário",
+     "regra": "R3",
+     "iteracao": 1,
+     "via": "AtividadeVigorosa",
+     "fonte": "modelagem",
+     "jaccard": null
+    },
+    {
+     "de": "atv_E3001",
+     "de_nome": "Trail running, moderate pace, outdoor",
+     "tipo": "ATENDE_OBJETIVO",
+     "para": "obj_perder_peso",
+     "para_nome": "Perder peso",
+     "regra": "R3",
+     "iteracao": 1,
+     "via": "AtividadeVigorosa",
+     "fonte": "modelagem",
+     "jaccard": null
+    },
+    {
+     "de": "atv_E3001",
+     "de_nome": "Trail running, moderate pace, outdoor",
+     "tipo": "CONTRAINDICADA_PARA",
+     "para": "res_lesao_joelho",
+     "para_nome": "Lesão no joelho",
+     "regra": "R3",
+     "iteracao": 1,
+     "via": "AtividadeAltoImpacto",
+     "fonte": "Q5 (ilustrativa)",
+     "jaccard": null
+    },
+    {
+     "de": "atv_E3001",
+     "de_nome": "Trail running, moderate pace, outdoor",
+     "tipo": "INSTANCIA_DE",
+     "para": "cls_cardio",
+     "para_nome": "AtividadeCardio",
+     "regra": "R1",
+     "iteracao": 2,
+     "via": "AtividadeAerobica e met=8.3",
+     "fonte": "OMS 2020",
+     "jaccard": null
+    },
+    {
+     "de": "atv_E3001",
+     "de_nome": "Trail running, moderate pace, outdoor",
+     "tipo": "ATENDE_OBJETIVO",
+     "para": "obj_melhorar_condicionamento",
+     "para_nome": "Melhorar condicionamento",
+     "regra": "R3",
+     "iteracao": 2,
+     "via": "AtividadeCardio",
+     "fonte": "OMS 2020",
+     "jaccard": null
+    }
+   ],
+   "candidata_para": [
+    "Aline",
+    "Ana",
+    "Beatriz",
+    "Bernardo",
+    "Bruno",
+    "Caio",
+    "Carla",
+    "Diego",
+    "Débora",
+    "Gabriela",
+    "Isabela",
+    "Karina",
+    "Lucas",
+    "Marina",
+    "Olívia",
+    "Paulo",
+    "Quitéria",
+    "Sofia",
+    "Wanda",
+    "Yasmin",
+    "Úrsula"
+   ]
+  }
+ ],
+ "q5": {
+  "ms_hermit": 810.3,
+  "tipos": [
+   "AtividadeAerobica",
+   "AtividadeAltoImpacto"
+  ],
+  "atendeObjetivo": [
+   "MelhorarCondicionamento"
+  ],
+  "contraindicadaPara": [
+   "LesaoJoelho"
+  ],
+  "candidata_para": [
+   "Bruno",
+   "Carla"
+  ],
+  "nivelMinimo": null
+ }
+}
