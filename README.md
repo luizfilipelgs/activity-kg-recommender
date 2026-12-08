@@ -72,7 +72,7 @@ q5/                       linha de base (somente leitura): atividades_declarado.
 seed/fontes/              compendium_2024_adulto.csv, mapeamento_q5_compendium.json
 seed/marcacao.yaml        palavras-chave → tipo, impacto, local, equipamento (com precedência)
 seed/*.json, cobertura.md gerados por scripts/gerar_seed.py (não editar à mão)
-scripts/                  gerar_seed.py, extrair_compendium.py, exportar_grafo.sh, restaurar_grafo.sh
+scripts/                  gerar_seed.py, exportar_grafo.sh, restaurar_grafo.sh
 api/app/                  db, seed, motor, consistencia, recomendador, comparacao, main (rotas)
 api/regras/               R1…R6, um arquivo .cypher por regra
 api/consultas/            recomendar, descartadas, similares, caminho
@@ -147,11 +147,8 @@ O seed tem só fatos declarados.
 Usuários sintéticos são fictícios (`fonte: "ficticio"`). Contraindicações sem fonte clínica levam
 `fonte: "ilustrativa"`. Os valores de MET do Compendium nunca são alterados.
 
-`scripts/extrair_compendium.py` regera o CSV a partir do PDF oficial (o PDF não acompanha o repositório):
-
-```bash
-uv run scripts/extrair_compendium.py caminho/1_2024-adult-compendium_1_2024.pdf --comparar
-```
+O CSV `seed/fontes/compendium_2024_adulto.csv` foi extraído do PDF oficial do 2024 Adult Compendium
+(1.111 atividades; o PDF não acompanha o repositório).
 
 ## Testes
 
