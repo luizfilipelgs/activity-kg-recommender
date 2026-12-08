@@ -13,6 +13,23 @@ type Props = {
 
 const ABAS = ["Raciocínio", "Consultas", "Base", "Comparar com Q5"] as const;
 
+/** Valor JS → literal Cypher. O `:params` do Neo4j Browser avalia um mapa Cypher, que não aceita chaves entre aspas. */
+export function literalCypher(v: unknown): string {
+  if (v === null || v === undefined) return "null";
+  if (typeof v === "string") return JSON.stringify(v);
+  if (typeof v === "number") return Number.isFinite(v) ? String(v) : "null";
+  if (typeof v === "boolean") return String(v);
+  if (Array.isArray(v)) return `[${v.map(literalCypher).join(", ")}]`;
+  if (typeof v === "object") {
+    const pares = Object.entries(v as Record<string, unknown>).map(([k, x]) => {
+      const chave = /^[A-Za-z_][A-Za-z0-9_]*$/.test(k) ? k : `\`${k.replace(/`/g, "``")}\``;
+      return `${chave}: ${literalCypher(x)}`;
+    });
+    return `{${pares.join(", ")}}`;
+  }
+  return JSON.stringify(String(v));
+}
+
 function TabelaTrace({ t }: { t: Trace }) {
   const regras = Object.keys(t.por_regra);
   const iters = Array.from({ length: t.iteracoes }, (_, i) => i + 1);
@@ -148,7 +165,7 @@ function Consultas({ consultas }: { consultas: Consulta[] }) {
     <div>
       <p>
         {consultas.length} consultas Cypher nesta requisição, {total.toFixed(1)} ms no total. Para rodar no Neo4j Browser
-        (localhost:7474), copie e defina os parâmetros com <code>:param</code>.
+        (localhost:7474), use o botão abaixo e cole tudo no editor: a primeira linha define os parâmetros com <code>:params</code>.
       </p>
       {consultas.map((c, i) => (
         <details key={i} className="consulta" open={c.nome === "recomendar"}>
@@ -159,7 +176,7 @@ function Consultas({ consultas }: { consultas: Consulta[] }) {
             <button
               type="button"
               onClick={() => {
-                const params = `:params ${JSON.stringify(c.parametros)}`;
+                const params = `:params ${literalCypher(c.parametros)};`;
                 navigator.clipboard?.writeText(`${params}\n\n${c.cypher}`);
                 setCopiado(i);
                 setTimeout(() => setCopiado(null), 1500);
