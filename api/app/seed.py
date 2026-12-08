@@ -66,7 +66,15 @@ def criar_constraints() -> None:
 
 
 def limpar() -> None:
-    db.consulta("MATCH (n) CALL (n) { DETACH DELETE n } IN TRANSACTIONS OF 5000 ROWS", nome="limpar")
+    # Arestas primeiro e em lotes: um nó pode ter milhares de SIMILAR_A/CANDIDATA (E6), e DETACH DELETE
+    # de milhares de nós por transação estoura a memória de transação.
+    # Confere que esvaziou e repete se sobrou algo (visto uma vez logo após reiniciar o Neo4j no E6).
+    for _ in range(3):
+        db.consulta("MATCH ()-[r]->() CALL (r) { DELETE r } IN TRANSACTIONS OF 20000 ROWS", nome="limpar arestas")
+        db.consulta("MATCH (n) CALL (n) { DETACH DELETE n } IN TRANSACTIONS OF 10000 ROWS", nome="limpar nós")
+        if base_vazia():
+            return
+    raise RuntimeError("limpar: a base não ficou vazia após 3 tentativas")
 
 
 def carregar_nos(nos: dict[str, list[dict]]) -> None:

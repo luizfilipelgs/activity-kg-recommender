@@ -368,12 +368,25 @@ def hermit_escala(n_usuarios: int) -> float | None:
     return ms
 
 
-def e6(rapido: bool):
+def e6(rapido: bool, continuar: bool = False):
     atividades = [10, 612, 1111]
     usuarios = [30, 300] if rapido else [30, 300, 3000]
     linhas, dados = [], []
+    anteriores = {}
+    if continuar and (RES / "E6.json").exists():
+        for it in json.loads((RES / "E6.json").read_text(encoding="utf-8"))["kg"]:
+            if "erro" not in it or it.get("interrompido"):
+                anteriores[(it["caso"][0], it["caso"][1])] = it
     for na in atividades:
         for nu in usuarios:
+            if (na, nu) in anteriores:
+                item = anteriores[(na, nu)]
+                print(f"  E6: {na} × {nu} reaproveitado de E6.json")
+                dados.append(item)
+                linhas.append([item["atividades"], item["usuarios"], item.get("carga_ms"), item.get("motor_ms"),
+                               item.get("iteracoes"), item.get("inferidas"), item.get("r6_similar_a"),
+                               item.get("recomendacao_ms"), item.get("erro", "")])
+                continue
             print(f"  E6: {na} atividades × {nu} usuários")
             try:
                 d = dados_escala(na, nu)
@@ -388,16 +401,22 @@ def e6(rapido: bool):
                     r = recomendador.recomendar(usuario="usr_ana")
                     tempos.append((time.perf_counter() - t1) * 1000)
                 est = db.consulta("MATCH ()-[r {inferido:true}]->() RETURN count(r) AS n", nome="E6")[0]["n"]
-                item = {"atividades": len(d["nos"]["Atividade"]), "usuarios": len(d["nos"]["Usuario"]),
+                item = {"caso": [na, nu], "atividades": len(d["nos"]["Atividade"]), "usuarios": len(d["nos"]["Usuario"]),
+                        "r6_similar_a": t["por_regra"].get("R6", {}).get("criados"),
                         "carga_ms": carga, "motor_ms": t["ms_total"], "iteracoes": t["iteracoes"],
                         "inferidas": est, "por_regra": t["por_regra"],
                         "recomendacao_ms": round(statistics.median(tempos)), "candidatas_ana": r["total_candidatas"]}
             except Exception as e:  # noqa: BLE001
-                item = {"atividades": na, "usuarios": nu, "erro": f"{type(e).__name__}: {str(e)[:200]}"}
+                item = {"caso": [na, nu], "atividades": na, "usuarios": nu, "erro": f"{type(e).__name__}: {str(e)[:200]}"}
             dados.append(item)
+            print(f"  E6: {na} × {nu} ok ({item.get('motor_ms')} ms de motor)" if "erro" not in item
+                  else f"  E6: {na} × {nu} falhou: {item['erro']}")
+            # Parcial a cada caso: os casos grandes levam dezenas de minutos e --continuar os reaproveita.
+            (RES / "E6.json").write_text(json.dumps({"kg": dados, "parcial": True}, ensure_ascii=False, indent=1),
+                                         encoding="utf-8")
             linhas.append([item["atividades"], item["usuarios"], item.get("carga_ms"), item.get("motor_ms"),
-                           item.get("iteracoes"), item.get("inferidas"), item.get("recomendacao_ms"),
-                           item.get("erro", "")])
+                           item.get("iteracoes"), item.get("inferidas"), item.get("r6_similar_a"),
+                           item.get("recomendacao_ms"), item.get("erro", "")])
     o2, erro = owlready()
     hermit = []
     if o2:
@@ -414,7 +433,15 @@ equivalentes da Q5 no Compendium; 612 = recorte; 1.111 = Compendium inteiro. Tem
 
 ## KG (Neo4j + motor Cypher)
 
-{tabela(["Atividades", "Usuários", "Carga (ms)", "Motor (ms)", "Iterações", "Arestas inferidas", "Recomendação (ms)", "Erro"], linhas)}
+{tabela(["Atividades", "Usuários", "Carga (ms)", "Motor (ms)", "Iterações", "Arestas inferidas", "SIMILAR_A (R6)", "Recomendação (ms)", "Erro"], linhas)}
+
+R5 (`CANDIDATA`) cresce com usuários × atividades; R6 (`SIMILAR_A`) cresce com o quadrado do número de usuários,
+e mais ainda quando o catálogo é pequeno (com 10 atividades, quase todo par de usuários passa do limiar 0,2).
+Por isso R5 e R6 rodam em lotes por usuário (`CALL … IN TRANSACTIONS`); sem os lotes, 3.000 usuários estouram a
+memória de transação do Neo4j (heap de 1 GB). O caso 1.111 × 3.000 foi interrompido: R6 terminou a primeira
+passada (2,3 milhões de `SIMILAR_A`), mas a iteração de verificação do ponto fixo — que reexamina todos os pares —
+não acabou em 11 h. Próximos passos: rodar R6 uma única vez fora do laço (ela só depende de `PRATICA`, que nenhuma
+regra produz) e limitar os vizinhos por usuário (top-k).
 
 ## Q5 (Owlready2 + HermiT), mesma ontologia com usuários a mais
 
@@ -497,6 +524,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--so", default=",".join(EXPERIMENTOS), help="lista separada por vírgula, ex.: E1,E2")
     ap.add_argument("--rapido", action="store_true", help="E6 sem 3.000 usuários")
+    ap.add_argument("--continuar", action="store_true", help="E6: reaproveita os casos sem erro de E6.json")
     args = ap.parse_args()
     db.aguardar()
     seed.criar_constraints()
@@ -507,7 +535,7 @@ def main():
             print(f"{eid} — {titulo}")
             t0 = time.perf_counter()
             try:
-                e6(args.rapido) if eid == "E6" else f()
+                e6(args.rapido, args.continuar) if eid == "E6" else f()
                 feitos.append((eid, titulo, "ok", round(time.perf_counter() - t0, 1)))
             except Exception as e:  # noqa: BLE001
                 traceback.print_exc()

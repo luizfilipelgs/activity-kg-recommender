@@ -378,7 +378,7 @@ class Marcador:
             g = self._casa(r, cat, desc)
             if g:
                 out["tipo"].append((r["classe"], g))
-        if not out["tipo"] and CATEGORIAS[cat] is None:
+        if not out["tipo"] and CATEGORIAS.get(cat) is None:  # sem tipo padrão (ou fora do recorte)
             out["tipo"].append((self.cfg["tipo"]["padrao"], "(padrão)"))
         # impacto (primeira vence)
         casados = []
