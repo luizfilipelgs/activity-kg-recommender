@@ -93,7 +93,7 @@ class PedidoRecomendacao(BaseModel):
     filtros: Filtros = Field(default_factory=Filtros)
     modo_q5: bool = False
     diversidade: bool | None = None
-    limite: int = Field(10, ge=1, le=50)
+    limite: int | None = Field(None, ge=1, le=50, description="padrão: 3 no modo Q5, 10 no completo")
     limiar: float = Field(motor.LIMIAR_PADRAO, ge=0, le=1)
 
 
@@ -166,7 +166,7 @@ def recomendar(pedido: PedidoRecomendacao):
 
 
 @app.get("/subgrafo", tags=["recomendação"])
-def subgrafo(usuario: str, modo_q5: bool = False, limite: int = 10):
+def subgrafo(usuario: str, modo_q5: bool = False, limite: int | None = None):
     """Nós e arestas percorridos na recomendação do usuário, no formato do Cytoscape."""
     with _lock:
         try:

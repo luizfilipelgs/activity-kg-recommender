@@ -19,6 +19,7 @@ RETURN count(n) AS criados;
 MATCH (c:Classe {defTipo: 'algumValorDe'})
 MATCH (x)-[r]->(v)-[:INSTANCIA_DE]->(d:Classe {id: c.defClasse})
 WHERE type(r) = c.defRel AND c.defRotulo IN labels(x) AND NOT (x)-[:INSTANCIA_DE]->(c)
+WITH x, c, d, v ORDER BY v.nome
 WITH x, c, d, collect(v.nome) AS vs
 MERGE (x)-[n:INSTANCIA_DE]->(c)
 SET n.inferido = true, n.regra = 'R1', n.iteracao = $iteracao,
@@ -40,6 +41,7 @@ RETURN count(n) AS criados;
 MATCH (c:Classe {defTipo: 'algumaClasseEMet'})
 MATCH (x:Atividade)-[:INSTANCIA_DE]->(t:Classe)
 WHERE t.id IN c.defClasses AND x.met >= c.defMin AND NOT (x)-[:INSTANCIA_DE]->(c)
+WITH x, c, t ORDER BY t.nome
 WITH x, c, collect(t.nome) AS ts
 MERGE (x)-[n:INSTANCIA_DE]->(c)
 SET n.inferido = true, n.regra = 'R1', n.iteracao = $iteracao,

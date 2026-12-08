@@ -28,38 +28,38 @@
    ]
   },
   "trace": {
-   "quando": "2026-12-07T23:44:03+00:00",
+   "quando": "2026-12-08T15:13:15+00:00",
    "usuario": null,
    "limiar": 0.2,
    "removidas_antes": 0,
    "iteracoes": 2,
    "ponto_fixo": true,
    "total_criados": 3,
-   "ms_total": 58.68,
+   "ms_total": 25.18,
    "por_regra": {
     "R1": {
      "criados": 2,
-     "ms": 24.8
+     "ms": 10.81
     },
     "R2": {
      "criados": 0,
-     "ms": 4.44
+     "ms": 1.75
     },
     "R3": {
      "criados": 1,
-     "ms": 15.96
+     "ms": 6.11
     },
     "R4": {
      "criados": 0,
-     "ms": 4.27
+     "ms": 1.85
     },
     "R5": {
      "criados": 0,
-     "ms": 4.56
+     "ms": 2.19
     },
     "R6": {
      "criados": 0,
-     "ms": 3.77
+     "ms": 1.88
     }
    },
    "passos": [
@@ -69,7 +69,7 @@
      "comando": "R1a",
      "nome": "Classes definidas",
      "criados": 2,
-     "ms": 7.07
+     "ms": 3.77
     },
     {
      "iteracao": 1,
@@ -77,7 +77,7 @@
      "comando": "R1b",
      "nome": "Classes definidas",
      "criados": 0,
-     "ms": 2.84
+     "ms": 1.22
     },
     {
      "iteracao": 1,
@@ -85,7 +85,7 @@
      "comando": "R1c",
      "nome": "Classes definidas",
      "criados": 0,
-     "ms": 2.7
+     "ms": 0.95
     },
     {
      "iteracao": 1,
@@ -93,7 +93,7 @@
      "comando": "R1d",
      "nome": "Classes definidas",
      "criados": 0,
-     "ms": 3.4
+     "ms": 1.05
     },
     {
      "iteracao": 1,
@@ -101,7 +101,7 @@
      "comando": "R2",
      "nome": "Herança",
      "criados": 0,
-     "ms": 2.35
+     "ms": 0.89
     },
     {
      "iteracao": 1,
@@ -109,7 +109,7 @@
      "comando": "R3a",
      "nome": "Conhecimento de classe",
      "criados": 0,
-     "ms": 2.43
+     "ms": 0.85
     },
     {
      "iteracao": 1,
@@ -117,7 +117,7 @@
      "comando": "R3b",
      "nome": "Conhecimento de classe",
      "criados": 1,
-     "ms": 4.74
+     "ms": 1.83
     },
     {
      "iteracao": 1,
@@ -125,7 +125,7 @@
      "comando": "R3c",
      "nome": "Conhecimento de classe",
      "criados": 0,
-     "ms": 2.14
+     "ms": 0.99
     },
     {
      "iteracao": 1,
@@ -133,7 +133,7 @@
      "comando": "R4",
      "nome": "Simetria",
      "criados": 0,
-     "ms": 1.97
+     "ms": 1.1
     },
     {
      "iteracao": 1,
@@ -141,7 +141,7 @@
      "comando": "R5",
      "nome": "Cadeia (CANDIDATA)",
      "criados": 0,
-     "ms": 2.3
+     "ms": 1.19
     },
     {
      "iteracao": 1,
@@ -149,7 +149,7 @@
      "comando": "R6",
      "nome": "Similaridade (Jaccard)",
      "criados": 0,
-     "ms": 2.04
+     "ms": 1.0
     },
     {
      "iteracao": 2,
@@ -157,7 +157,7 @@
      "comando": "R1a",
      "nome": "Classes definidas",
      "criados": 0,
-     "ms": 2.59
+     "ms": 1.31
     },
     {
      "iteracao": 2,
@@ -165,7 +165,7 @@
      "comando": "R1b",
      "nome": "Classes definidas",
      "criados": 0,
-     "ms": 2.32
+     "ms": 0.94
     },
     {
      "iteracao": 2,
@@ -173,7 +173,7 @@
      "comando": "R1c",
      "nome": "Classes definidas",
      "criados": 0,
-     "ms": 2.07
+     "ms": 0.75
     },
     {
      "iteracao": 2,
@@ -181,7 +181,7 @@
      "comando": "R1d",
      "nome": "Classes definidas",
      "criados": 0,
-     "ms": 1.81
+     "ms": 0.82
     },
     {
      "iteracao": 2,
@@ -189,7 +189,7 @@
      "comando": "R2",
      "nome": "Herança",
      "criados": 0,
-     "ms": 2.09
+     "ms": 0.86
     },
     {
      "iteracao": 2,
@@ -197,7 +197,7 @@
      "comando": "R3a",
      "nome": "Conhecimento de classe",
      "criados": 0,
-     "ms": 2.12
+     "ms": 1.03
     },
     {
      "iteracao": 2,
@@ -205,7 +205,7 @@
      "comando": "R3b",
      "nome": "Conhecimento de classe",
      "criados": 0,
-     "ms": 2.61
+     "ms": 0.72
     },
     {
      "iteracao": 2,
@@ -213,7 +213,7 @@
      "comando": "R3c",
      "nome": "Conhecimento de classe",
      "criados": 0,
-     "ms": 1.92
+     "ms": 0.69
     },
     {
      "iteracao": 2,
@@ -221,7 +221,7 @@
      "comando": "R4",
      "nome": "Simetria",
      "criados": 0,
-     "ms": 2.3
+     "ms": 0.75
     },
     {
      "iteracao": 2,
@@ -229,7 +229,7 @@
      "comando": "R5",
      "nome": "Cadeia (CANDIDATA)",
      "criados": 0,
-     "ms": 2.26
+     "ms": 1.0
     },
     {
      "iteracao": 2,
@@ -237,7 +237,7 @@
      "comando": "R6",
      "nome": "Similaridade (Jaccard)",
      "criados": 0,
-     "ms": 1.73
+     "ms": 0.88
     }
    ]
   }

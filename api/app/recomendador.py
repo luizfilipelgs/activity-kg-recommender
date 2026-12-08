@@ -184,7 +184,7 @@ def info_usuario(usuario: str) -> dict | None:
 
 
 def recomendar(usuario: str | None = None, perfil: dict | None = None, pesos: dict | None = None,
-               modo_q5: bool = False, diversidade: bool | None = None, limite: int = 10,
+               modo_q5: bool = False, diversidade: bool | None = None, limite: int | None = None,
                filtros: dict | None = None, limiar: float = motor.LIMIAR_PADRAO,
                limite_descartadas_grafo: int = 8) -> dict:
     consultas = db.iniciar_registro()
@@ -202,6 +202,8 @@ def recomendar(usuario: str | None = None, perfil: dict | None = None, pesos: di
             p[k] = 0.0
     if diversidade is None:
         diversidade = not modo_q5
+    if limite is None:
+        limite = 3 if modo_q5 else 10   # a Q5 recomenda as 3 primeiras
     filtros = filtros or {}
     params = {
         "usuario": usuario,

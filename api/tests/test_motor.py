@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from app import db, motor
+from app import db, motor, seed
 from tests.conftest import contar, ids
 
 OWL_INFERIDO = Path(__file__).resolve().parents[2] / "q5" / "atividades.owl"
@@ -107,3 +107,11 @@ class TestPerfilCompleto:
     def test_idempotente(self, base_completo):
         trace = motor.executar(limpar=False)
         assert sum(p["criados"] for p in trace["passos"]) == 0
+
+
+def test_via_de_R5_lista_objetivos_em_ordem_alfabetica():
+    seed.reset("q5")
+    motor.executar()
+    via = db.consulta("MATCH (:Usuario {id:'usr_bruno'})-[r:CANDIDATA]->(:Atividade {id:'atv_q5_crossfit'}) "
+                      "RETURN r.via AS via", nome="t")[0]["via"]
+    assert via == "TEM_OBJETIVO Ganhar força, Melhorar condicionamento ← ATENDE_OBJETIVO"

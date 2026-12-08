@@ -3,31 +3,31 @@
   "motor": {
    "iteracoes": 2,
    "total_criados": 62,
-   "ms_total": 128.07,
+   "ms_total": 43.91,
    "por_regra": {
     "R1": {
      "criados": 22,
-     "ms": 41.87
+     "ms": 16.82
     },
     "R2": {
      "criados": 1,
-     "ms": 13.1
+     "ms": 3.21
     },
     "R3": {
      "criados": 12,
-     "ms": 32.44
+     "ms": 11.23
     },
     "R4": {
      "criados": 2,
-     "ms": 13.16
+     "ms": 4.11
     },
     "R5": {
      "criados": 25,
-     "ms": 13.93
+     "ms": 4.19
     },
     "R6": {
      "criados": 0,
-     "ms": 8.64
+     "ms": 2.54
     }
    }
   },
@@ -262,31 +262,31 @@
   "motor": {
    "iteracoes": 3,
    "total_criados": 17073,
-   "ms_total": 552.29,
+   "ms_total": 388.09,
    "por_regra": {
     "R1": {
      "criados": 1956,
-     "ms": 126.83
+     "ms": 76.98
     },
     "R2": {
      "criados": 527,
-     "ms": 21.53
+     "ms": 13.6
     },
     "R3": {
      "criados": 2137,
-     "ms": 101.51
+     "ms": 53.93
     },
     "R4": {
      "criados": 2,
-     "ms": 10.01
+     "ms": 5.32
     },
     "R5": {
      "criados": 12201,
-     "ms": 256.45
+     "ms": 211.74
     },
     "R6": {
      "criados": 250,
-     "ms": 32.94
+     "ms": 24.3
     }
    }
   },

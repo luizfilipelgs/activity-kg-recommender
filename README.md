@@ -78,7 +78,7 @@ api/regras/               R1…R6, um arquivo .cypher por regra
 api/consultas/            recomendar, descartadas, similares, caminho
 api/tests/                pytest contra o Neo4j real
 web/src/                  interface
-experimentos/             rodar_experimentos.py (E1–E7) e resultados/
+experimentos/             rodar_experimentos.py (E1–E5, E7) e resultados/
 export/                   grafo.dump e grafo.cypher
 ```
 
@@ -165,7 +165,7 @@ Incluem a reprodução exata da Q5 (`test_modo_q5.py`), os critérios de aceita�
 equivalência com o HermiT (`test_motor.py`), V1–V5 (`test_consistencia.py`), o perfil completo
 (`test_recomendador_completo.py`) e todas as rotas (`test_api.py`).
 
-## Experimentos E1–E7
+## Experimentos
 
 O serviço `experimentos` tem Python, Java e Owlready2 (HermiT), para rodar os dois lados com os mesmos dados:
 
@@ -173,15 +173,16 @@ O serviço `experimentos` tem Python, Java e Owlready2 (HermiT), para rodar os d
 docker compose --profile experimentos run --rm experimentos
 ```
 
-Para rodar só alguns, ou o E6 sem 3.000 usuários:
+Para rodar só alguns:
 
 ```bash
-docker compose --profile experimentos run --rm experimentos --so E1,E2 --rapido
+docker compose --profile experimentos run --rm experimentos --so E1,E2
 ```
 
 Resultados em [`experimentos/resultados/`](experimentos/resultados/README.md) (JSON + tabela Markdown):
 E1 mesmas recomendações, E2 mesmas inferências, E3 atividade nova, E4 inconsistência, E5 ausência de informação
-(mundo aberto × fechado), E6 escala, E7 dados da Q5 × dados reais.
+(mundo aberto × fechado) e E7 dados da Q5 × dados reais. A numeração segue o plano; o E6 (escala) do plano não
+faz parte do escopo pedido no enunciado e foi retirado.
 
 ## Export do grafo
 
@@ -206,9 +207,6 @@ Os dois modos substituem a base atual (o modo `cypher` também apaga constraints
 arquivos versionados em `export/` são o perfil `completo` com o motor executado: 698 nós, 19.631 arestas, das quais
 17.073 inferidas. Os dois caminhos de restauração foram conferidos contra essa base (mesmas contagens por rótulo e tipo
 de aresta, mesmas constraints e a mesma recomendação para a Ana).
-
-Depois do experimento de escala (E6), recrie o volume antes de exportar (`docker compose down -v && docker compose up -d`): o dump carrega o espaço que as milhões de arestas
-apagadas deixaram no armazenamento (409 MB contra 1,4 MB).
 
 ## Fontes
 

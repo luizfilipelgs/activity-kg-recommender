@@ -66,9 +66,9 @@ def criar_constraints() -> None:
 
 
 def limpar() -> None:
-    # Arestas primeiro e em lotes: um nó pode ter milhares de SIMILAR_A/CANDIDATA (E6), e DETACH DELETE
+    # Arestas primeiro e em lotes: um nó pode ter milhares de SIMILAR_A/CANDIDATA, e DETACH DELETE
     # de milhares de nós por transação estoura a memória de transação.
-    # Confere que esvaziou e repete se sobrou algo (visto uma vez logo após reiniciar o Neo4j no E6).
+    # Confere que esvaziou e repete se sobrou algo (visto uma vez com uma base grande, logo após reiniciar o Neo4j).
     for _ in range(3):
         db.consulta("MATCH ()-[r]->() CALL (r) { DELETE r } IN TRANSACTIONS OF 20000 ROWS", nome="limpar arestas")
         db.consulta("MATCH (n) CALL (n) { DETACH DELETE n } IN TRANSACTIONS OF 10000 ROWS", nome="limpar nós")

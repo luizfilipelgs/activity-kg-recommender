@@ -8,6 +8,6 @@
  "q5": {
   "consulta": "SemEquipamento ≡ Atividade and not (exigeEquipamento some Thing)",
   "instancias": [],
-  "ms": 705.9
+  "ms": 555.8
  }
 }

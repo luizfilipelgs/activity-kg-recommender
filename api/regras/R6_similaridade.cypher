@@ -2,7 +2,7 @@
 // J(u,v) = |A(u) ∩ A(v)| / |A(u) ∪ A(v)|. Cria SIMILAR_A quando J ≥ $limiar (padrão 0,2).
 // Não existe na Q5. Com $usuario, só os pares que envolvem esse usuário (nos dois sentidos).
 // Executada em lotes por usuário (CALL ... IN TRANSACTIONS): o número de pares cresce com o quadrado
-// do número de usuários (experimento E6).
+// do número de usuários.
 MATCH (u:Usuario)
 WHERE $usuario IS NULL OR u.id = $usuario
    OR EXISTS { (u)-[:PRATICA]->(:Atividade)<-[:PRATICA]-(:Usuario {id: $usuario}) }

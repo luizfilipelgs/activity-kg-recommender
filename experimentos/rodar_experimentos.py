@@ -1,11 +1,12 @@
-"""Experimentos E1–E7 de comparação entre a Q5 (OWL 2 + Owlready2/HermiT) e o grafo (Neo4j + regras Cypher).
+"""Experimentos de comparação entre a Q5 (OWL 2 + Owlready2/HermiT) e o grafo (Neo4j + regras Cypher):
+E1–E5 e E7, com a numeração do plano (o E6, de escala, saiu do escopo).
 
 Cada experimento salva experimentos/resultados/E<n>.json e E<n>.md (tabela pronta para o relatório);
 resultados/README.md junta tudo.
 
 Uso (recomendado, com Java/HermiT no container):
     docker compose --profile experimentos run --rm experimentos
-    docker compose --profile experimentos run --rm experimentos --so E1,E2 --rapido
+    docker compose --profile experimentos run --rm experimentos --so E1,E2
 
 O script apaga e recarrega a base várias vezes; no fim, volta ao perfil completo com o motor executado.
 """
@@ -14,7 +15,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import statistics
 import sys
 import tempfile
 import time
@@ -331,129 +331,6 @@ atividade precisaria de um axioma de fechamento (ex.: `exigeEquipamento max 0`).
 
 
 # ---------------------------------------------------------------------------
-# E6 — escala
-# ---------------------------------------------------------------------------
-def dados_escala(n_atividades: int, n_usuarios: int) -> dict:
-    q5 = gerar_seed.ler_owl_q5(OWL_DECL)
-    codigos = None
-    categorias = list(gerar_seed.CATEGORIAS) if n_atividades <= 612 else None  # None = Compendium inteiro
-    if n_atividades <= 10:
-        mapa = json.loads((RAIZ / "seed/fontes/mapeamento_q5_compendium.json").read_text(encoding="utf-8"))
-        codigos = {v["codigo"] for v in mapa["atividades"].values()}
-    d, _, _ = gerar_seed.montar_completo(q5, categorias, n_sinteticos=n_usuarios)
-    if codigos:
-        manter = {"atv_" + c for c in codigos}
-        d["nos"]["Atividade"] = [a for a in d["nos"]["Atividade"] if a["id"] in manter]
-        d["arestas"] = [a for a in d["arestas"]
-                        if not (a["de"].startswith("atv_") and a["de"] not in manter)
-                        and not (a["para"].startswith("atv_") and a["para"] not in manter)]
-    return d
-
-
-def hermit_escala(n_usuarios: int) -> float | None:
-    """Mesma base da Q5 (10 atividades) com n usuários sintéticos a mais, no HermiT."""
-    import random
-    trip = []
-    rnd = random.Random(42)
-    objetivos = ["PerderPeso", "GanharForca", "MelhorarFlexibilidade", "ReduzirEstresse", "MelhorarCondicionamento"]
-    for i in range(n_usuarios):
-        u = f"Sint{i}"
-        trip += [(u, "a", "NamedIndividual"), (u, "a", "Usuario"),
-                 (u, "temNivel", rnd.choice(["Iniciante", "Intermediario", "Avancado"]))]
-        trip += [(u, "temObjetivo", o) for o in rnd.sample(objetivos, 2)]
-    caminho = owl_com_triplas(trip)
-    w, _ = carregar_owl(caminho)
-    ms = raciocinar(w)
-    caminho.unlink()
-    return ms
-
-
-def e6(rapido: bool, continuar: bool = False):
-    atividades = [10, 612, 1111]
-    usuarios = [30, 300] if rapido else [30, 300, 3000]
-    linhas, dados = [], []
-    anteriores = {}
-    if continuar and (RES / "E6.json").exists():
-        for it in json.loads((RES / "E6.json").read_text(encoding="utf-8"))["kg"]:
-            if "erro" not in it or it.get("interrompido"):
-                anteriores[(it["caso"][0], it["caso"][1])] = it
-    for na in atividades:
-        for nu in usuarios:
-            if (na, nu) in anteriores:
-                item = anteriores[(na, nu)]
-                print(f"  E6: {na} × {nu} reaproveitado de E6.json")
-                dados.append(item)
-                linhas.append([item["atividades"], item["usuarios"], item.get("carga_ms"), item.get("motor_ms"),
-                               item.get("iteracoes"), item.get("inferidas"), item.get("r6_similar_a"),
-                               item.get("recomendacao_ms"), item.get("erro", "")])
-                continue
-            print(f"  E6: {na} atividades × {nu} usuários")
-            try:
-                d = dados_escala(na, nu)
-                seed.limpar()
-                t0 = time.perf_counter()
-                seed.carregar_dados("completo", d)
-                carga = round((time.perf_counter() - t0) * 1000)
-                t = motor.executar()
-                tempos = []
-                for _ in range(3):
-                    t1 = time.perf_counter()
-                    r = recomendador.recomendar(usuario="usr_ana")
-                    tempos.append((time.perf_counter() - t1) * 1000)
-                est = db.consulta("MATCH ()-[r {inferido:true}]->() RETURN count(r) AS n", nome="E6")[0]["n"]
-                item = {"caso": [na, nu], "atividades": len(d["nos"]["Atividade"]), "usuarios": len(d["nos"]["Usuario"]),
-                        "r6_similar_a": t["por_regra"].get("R6", {}).get("criados"),
-                        "carga_ms": carga, "motor_ms": t["ms_total"], "iteracoes": t["iteracoes"],
-                        "inferidas": est, "por_regra": t["por_regra"],
-                        "recomendacao_ms": round(statistics.median(tempos)), "candidatas_ana": r["total_candidatas"]}
-            except Exception as e:  # noqa: BLE001
-                item = {"caso": [na, nu], "atividades": na, "usuarios": nu, "erro": f"{type(e).__name__}: {str(e)[:200]}"}
-            dados.append(item)
-            print(f"  E6: {na} × {nu} ok ({item.get('motor_ms')} ms de motor)" if "erro" not in item
-                  else f"  E6: {na} × {nu} falhou: {item['erro']}")
-            # Parcial a cada caso: os casos grandes levam dezenas de minutos e --continuar os reaproveita.
-            (RES / "E6.json").write_text(json.dumps({"kg": dados, "parcial": True}, ensure_ascii=False, indent=1),
-                                         encoding="utf-8")
-            linhas.append([item["atividades"], item["usuarios"], item.get("carga_ms"), item.get("motor_ms"),
-                           item.get("iteracoes"), item.get("inferidas"), item.get("r6_similar_a"),
-                           item.get("recomendacao_ms"), item.get("erro", "")])
-    o2, erro = owlready()
-    hermit = []
-    if o2:
-        for nu in [0] + usuarios:
-            try:
-                hermit.append({"atividades": 10, "usuarios": 3 + nu, "hermit_ms": hermit_escala(nu)})
-            except Exception as e:  # noqa: BLE001
-                hermit.append({"atividades": 10, "usuarios": 3 + nu, "erro": str(e)[:200]})
-            print(f"  E6 HermiT: {hermit[-1]}")
-    md = f"""
-Base completa (taxonomia do perfil `completo`), usuários sintéticos com semente fixa. 10 atividades = as
-equivalentes da Q5 no Compendium; 612 = recorte; 1.111 = Compendium inteiro. Tempo da recomendação = mediana de
-3 chamadas para a Ana (inclui as 6–7 consultas e a montagem da justificativa).
-
-## KG (Neo4j + motor Cypher)
-
-{tabela(["Atividades", "Usuários", "Carga (ms)", "Motor (ms)", "Iterações", "Arestas inferidas", "SIMILAR_A (R6)", "Recomendação (ms)", "Erro"], linhas)}
-
-R5 (`CANDIDATA`) cresce com usuários × atividades; R6 (`SIMILAR_A`) cresce com o quadrado do número de usuários,
-e mais ainda quando o catálogo é pequeno (com 10 atividades, quase todo par de usuários passa do limiar 0,2).
-Por isso R5 e R6 rodam em lotes por usuário (`CALL … IN TRANSACTIONS`); sem os lotes, 3.000 usuários estouram a
-memória de transação do Neo4j (heap de 1 GB). O caso 1.111 × 3.000 foi interrompido: R6 terminou a primeira
-passada (2,3 milhões de `SIMILAR_A`), mas a iteração de verificação do ponto fixo — que reexamina todos os pares —
-não acabou em 11 h. Próximos passos: rodar R6 uma única vez fora do laço (ela só depende de `PRATICA`, que nenhuma
-regra produz) e limitar os vizinhos por usuário (top-k).
-
-## Q5 (Owlready2 + HermiT), mesma ontologia com usuários a mais
-
-{tabela(["Atividades", "Usuários", "HermiT (ms)", "Erro"],
-        [[h["atividades"], h["usuarios"], h.get("hermit_ms"), h.get("erro", "")] for h in hermit]) if hermit else erro}
-
-O tempo do HermiT inclui iniciar a JVM a cada chamada (cerca de 1 s), como acontece no `sync_reasoner` da Q5.
-"""
-    salvar("E6", "Escala", {"kg": dados, "hermit": hermit, "hermit_erro": erro}, md)
-
-
-# ---------------------------------------------------------------------------
 # E7 — dados da Q5 × dados reais
 # ---------------------------------------------------------------------------
 def e7():
@@ -515,7 +392,6 @@ EXPERIMENTOS = {
     "E3": ("Atividade nova", e3),
     "E4": ("Inconsistência", e4),
     "E5": ("Ausência de informação", e5),
-    "E6": ("Escala", None),
     "E7": ("Dados da Q5 × dados reais", e7),
 }
 
@@ -523,8 +399,6 @@ EXPERIMENTOS = {
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--so", default=",".join(EXPERIMENTOS), help="lista separada por vírgula, ex.: E1,E2")
-    ap.add_argument("--rapido", action="store_true", help="E6 sem 3.000 usuários")
-    ap.add_argument("--continuar", action="store_true", help="E6: reaproveita os casos sem erro de E6.json")
     args = ap.parse_args()
     db.aguardar()
     seed.criar_constraints()
@@ -535,7 +409,7 @@ def main():
             print(f"{eid} — {titulo}")
             t0 = time.perf_counter()
             try:
-                e6(args.rapido, args.continuar) if eid == "E6" else f()
+                f()
                 feitos.append((eid, titulo, "ok", round(time.perf_counter() - t0, 1)))
             except Exception as e:  # noqa: BLE001
                 traceback.print_exc()

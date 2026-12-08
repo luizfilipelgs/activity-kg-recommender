@@ -48,3 +48,10 @@ def test_motor_e_inconsistencia(c):
     assert {"V1", "V3"} <= ids
     assert c.delete("/teste/inconsistencia").json()["n"] == 1
     assert c.post("/teste/limpar-temporarios").status_code == 200
+
+
+def test_modo_q5_sem_limite_devolve_top3_como_a_q5(c):
+    r = c.post("/recomendar", json={"usuario": "usr_ana", "modo_q5": True}).json()
+    assert [(x["nome"], x["score"]) for x in r["recomendadas"]] == [("Caminhada", 5), ("Natação", 4), ("Yoga", 3)]
+    r = c.post("/recomendar", json={"usuario": "usr_ana", "modo_q5": True, "limite": 5}).json()
+    assert len(r["recomendadas"]) == 5
