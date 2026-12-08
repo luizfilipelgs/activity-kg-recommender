@@ -1,0 +1,250 @@
+{
+ "kg": {
+  "falhas": {
+   "V1": [
+    {
+     "no": "atv_teste_inconsistente",
+     "nome": "Atividade inconsistente (teste)",
+     "propriedade": "TEM_IMPACTO",
+     "n": 2
+    }
+   ],
+   "V3": [
+    {
+     "no": "atv_teste_inconsistente",
+     "nome": "Atividade inconsistente (teste)",
+     "classe1": "AtividadeAltoImpacto",
+     "classe2": "AtividadeBaixoImpacto"
+    }
+   ],
+   "V5": [
+    {
+     "no": "atv_teste_inconsistente",
+     "nome": "Atividade inconsistente (teste)",
+     "faltando": [
+      "sem nível mínimo"
+     ]
+    }
+   ]
+  },
+  "trace": {
+   "quando": "2026-12-08T15:13:15+00:00",
+   "usuario": null,
+   "limiar": 0.2,
+   "removidas_antes": 0,
+   "iteracoes": 2,
+   "ponto_fixo": true,
+   "total_criados": 3,
+   "ms_total": 25.18,
+   "por_regra": {
+    "R1": {
+     "criados": 2,
+     "ms": 10.81
+    },
+    "R2": {
+     "criados": 0,
+     "ms": 1.75
+    },
+    "R3": {
+     "criados": 1,
+     "ms": 6.11
+    },
+    "R4": {
+     "criados": 0,
+     "ms": 1.85
+    },
+    "R5": {
+     "criados": 0,
+     "ms": 2.19
+    },
+    "R6": {
+     "criados": 0,
+     "ms": 1.88
+    }
+   },
+   "passos": [
+    {
+     "iteracao": 1,
+     "regra": "R1",
+     "comando": "R1a",
+     "nome": "Classes definidas",
+     "criados": 2,
+     "ms": 3.77
+    },
+    {
+     "iteracao": 1,
+     "regra": "R1",
+     "comando": "R1b",
+     "nome": "Classes definidas",
+     "criados": 0,
+     "ms": 1.22
+    },
+    {
+     "iteracao": 1,
+     "regra": "R1",
+     "comando": "R1c",
+     "nome": "Classes definidas",
+     "criados": 0,
+     "ms": 0.95
+    },
+    {
+     "iteracao": 1,
+     "regra": "R1",
+     "comando": "R1d",
+     "nome": "Classes definidas",
+     "criados": 0,
+     "ms": 1.05
+    },
+    {
+     "iteracao": 1,
+     "regra": "R2",
+     "comando": "R2",
+     "nome": "Herança",
+     "criados": 0,
+     "ms": 0.89
+    },
+    {
+     "iteracao": 1,
+     "regra": "R3",
+     "comando": "R3a",
+     "nome": "Conhecimento de classe",
+     "criados": 0,
+     "ms": 0.85
+    },
+    {
+     "iteracao": 1,
+     "regra": "R3",
+     "comando": "R3b",
+     "nome": "Conhecimento de classe",
+     "criados": 1,
+     "ms": 1.83
+    },
+    {
+     "iteracao": 1,
+     "regra": "R3",
+     "comando": "R3c",
+     "nome": "Conhecimento de classe",
+     "criados": 0,
+     "ms": 0.99
+    },
+    {
+     "iteracao": 1,
+     "regra": "R4",
+     "comando": "R4",
+     "nome": "Simetria",
+     "criados": 0,
+     "ms": 1.1
+    },
+    {
+     "iteracao": 1,
+     "regra": "R5",
+     "comando": "R5",
+     "nome": "Cadeia (CANDIDATA)",
+     "criados": 0,
+     "ms": 1.19
+    },
+    {
+     "iteracao": 1,
+     "regra": "R6",
+     "comando": "R6",
+     "nome": "Similaridade (Jaccard)",
+     "criados": 0,
+     "ms": 1.0
+    },
+    {
+     "iteracao": 2,
+     "regra": "R1",
+     "comando": "R1a",
+     "nome": "Classes definidas",
+     "criados": 0,
+     "ms": 1.31
+    },
+    {
+     "iteracao": 2,
+     "regra": "R1",
+     "comando": "R1b",
+     "nome": "Classes definidas",
+     "criados": 0,
+     "ms": 0.94
+    },
+    {
+     "iteracao": 2,
+     "regra": "R1",
+     "comando": "R1c",
+     "nome": "Classes definidas",
+     "criados": 0,
+     "ms": 0.75
+    },
+    {
+     "iteracao": 2,
+     "regra": "R1",
+     "comando": "R1d",
+     "nome": "Classes definidas",
+     "criados": 0,
+     "ms": 0.82
+    },
+    {
+     "iteracao": 2,
+     "regra": "R2",
+     "comando": "R2",
+     "nome": "Herança",
+     "criados": 0,
+     "ms": 0.86
+    },
+    {
+     "iteracao": 2,
+     "regra": "R3",
+     "comando": "R3a",
+     "nome": "Conhecimento de classe",
+     "criados": 0,
+     "ms": 1.03
+    },
+    {
+     "iteracao": 2,
+     "regra": "R3",
+     "comando": "R3b",
+     "nome": "Conhecimento de classe",
+     "criados": 0,
+     "ms": 0.72
+    },
+    {
+     "iteracao": 2,
+     "regra": "R3",
+     "comando": "R3c",
+     "nome": "Conhecimento de classe",
+     "criados": 0,
+     "ms": 0.69
+    },
+    {
+     "iteracao": 2,
+     "regra": "R4",
+     "comando": "R4",
+     "nome": "Simetria",
+     "criados": 0,
+     "ms": 0.75
+    },
+    {
+     "iteracao": 2,
+     "regra": "R5",
+     "comando": "R5",
+     "nome": "Cadeia (CANDIDATA)",
+     "criados": 0,
+     "ms": 1.0
+    },
+    {
+     "iteracao": 2,
+     "regra": "R6",
+     "comando": "R6",
+     "nome": "Similaridade (Jaccard)",
+     "criados": 0,
+     "ms": 0.88
+    }
+   ]
+  }
+ },
+ "q5": {
+  "inconsistente": true,
+  "excecao": "OwlReadyInconsistentOntologyError",
+  "mensagem": ""
+ }
+}

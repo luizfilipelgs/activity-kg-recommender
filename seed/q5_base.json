@@ -1,0 +1,636 @@
+{
+ "perfil": "q5",
+ "descricao": "Gerado de q5/atividades_declarado.owl — apenas fatos declarados (0 atividadeCandidata).",
+ "nos": {
+  "Objetivo": [
+   {
+    "id": "obj_ganhar_forca",
+    "nome": "Ganhar força"
+   },
+   {
+    "id": "obj_melhorar_condicionamento",
+    "nome": "Melhorar condicionamento"
+   },
+   {
+    "id": "obj_melhorar_flexibilidade",
+    "nome": "Melhorar flexibilidade"
+   },
+   {
+    "id": "obj_perder_peso",
+    "nome": "Perder peso"
+   },
+   {
+    "id": "obj_reduzir_estresse",
+    "nome": "Reduzir estresse"
+   }
+  ],
+  "NivelCondicionamento": [
+   {
+    "id": "niv_avancado",
+    "nome": "Avançado",
+    "ordem": 3
+   },
+   {
+    "id": "niv_iniciante",
+    "nome": "Iniciante",
+    "ordem": 1
+   },
+   {
+    "id": "niv_intermediario",
+    "nome": "Intermediário",
+    "ordem": 2
+   }
+  ],
+  "NivelImpacto": [
+   {
+    "id": "imp_alto",
+    "nome": "Alto",
+    "ordem": 3
+   },
+   {
+    "id": "imp_baixo",
+    "nome": "Baixo",
+    "ordem": 1
+   }
+  ],
+  "Local": [
+   {
+    "id": "loc_academia",
+    "nome": "Academia",
+    "tipo": "fechado"
+   },
+   {
+    "id": "loc_casa",
+    "nome": "Casa",
+    "tipo": "fechado"
+   },
+   {
+    "id": "loc_parque",
+    "nome": "Parque",
+    "tipo": "aberto"
+   },
+   {
+    "id": "loc_piscina",
+    "nome": "Piscina",
+    "tipo": "aquático"
+   }
+  ],
+  "Equipamento": [
+   {
+    "id": "eqp_bicicleta",
+    "nome": "Bicicleta"
+   },
+   {
+    "id": "eqp_halteres",
+    "nome": "Halteres"
+   },
+   {
+    "id": "eqp_tapete",
+    "nome": "Tapete"
+   },
+   {
+    "id": "eqp_tenis_corrida",
+    "nome": "Tênis de corrida"
+   }
+  ],
+  "Restricao": [
+   {
+    "id": "res_hipertensao",
+    "nome": "Hipertensão",
+    "tipo": "cardíaca"
+   },
+   {
+    "id": "res_lesao_joelho",
+    "nome": "Lesão no joelho",
+    "tipo": "articular"
+   }
+  ],
+  "Atividade": [
+   {
+    "id": "atv_q5_alongamento",
+    "nome": "Alongamento",
+    "gastoCaloricoHora": 120,
+    "custoMensal": 0.0,
+    "duracaoMin": 45,
+    "fonte": "q5"
+   },
+   {
+    "id": "atv_q5_caminhada",
+    "nome": "Caminhada",
+    "gastoCaloricoHora": 250,
+    "custoMensal": 0.0,
+    "duracaoMin": 45,
+    "fonte": "q5"
+   },
+   {
+    "id": "atv_q5_ciclismo",
+    "nome": "Ciclismo",
+    "gastoCaloricoHora": 450,
+    "custoMensal": 0.0,
+    "duracaoMin": 45,
+    "fonte": "q5"
+   },
+   {
+    "id": "atv_q5_corrida",
+    "nome": "Corrida",
+    "gastoCaloricoHora": 600,
+    "custoMensal": 0.0,
+    "duracaoMin": 45,
+    "fonte": "q5"
+   },
+   {
+    "id": "atv_q5_crossfit",
+    "nome": "Crossfit",
+    "gastoCaloricoHora": 700,
+    "custoMensal": 250.0,
+    "duracaoMin": 45,
+    "fonte": "q5"
+   },
+   {
+    "id": "atv_q5_hidroginastica",
+    "nome": "Hidroginástica",
+    "gastoCaloricoHora": 300,
+    "custoMensal": 100.0,
+    "duracaoMin": 45,
+    "fonte": "q5"
+   },
+   {
+    "id": "atv_q5_musculacao",
+    "nome": "Musculação",
+    "gastoCaloricoHora": 350,
+    "custoMensal": 90.0,
+    "duracaoMin": 45,
+    "fonte": "q5"
+   },
+   {
+    "id": "atv_q5_natacao",
+    "nome": "Natação",
+    "gastoCaloricoHora": 500,
+    "custoMensal": 120.0,
+    "duracaoMin": 45,
+    "fonte": "q5"
+   },
+   {
+    "id": "atv_q5_pilates",
+    "nome": "Pilates",
+    "gastoCaloricoHora": 250,
+    "custoMensal": 180.0,
+    "duracaoMin": 45,
+    "fonte": "q5"
+   },
+   {
+    "id": "atv_q5_yoga",
+    "nome": "Yoga",
+    "gastoCaloricoHora": 200,
+    "custoMensal": 0.0,
+    "duracaoMin": 45,
+    "fonte": "q5"
+   }
+  ],
+  "Usuario": [
+   {
+    "id": "usr_ana",
+    "nome": "Ana",
+    "idade": 52,
+    "fonte": "q5",
+    "temporario": false
+   },
+   {
+    "id": "usr_bruno",
+    "nome": "Bruno",
+    "idade": 28,
+    "fonte": "q5",
+    "temporario": false
+   },
+   {
+    "id": "usr_carla",
+    "nome": "Carla",
+    "idade": 35,
+    "fonte": "q5",
+    "temporario": false
+   }
+  ]
+ },
+ "arestas": [
+  {
+   "tipo": "ATENDE_OBJETIVO",
+   "de": "atv_q5_caminhada",
+   "para": "obj_perder_peso"
+  },
+  {
+   "tipo": "ATENDE_OBJETIVO",
+   "de": "atv_q5_caminhada",
+   "para": "obj_reduzir_estresse"
+  },
+  {
+   "tipo": "ATENDE_OBJETIVO",
+   "de": "atv_q5_ciclismo",
+   "para": "obj_perder_peso"
+  },
+  {
+   "tipo": "ATENDE_OBJETIVO",
+   "de": "atv_q5_corrida",
+   "para": "obj_perder_peso"
+  },
+  {
+   "tipo": "ATENDE_OBJETIVO",
+   "de": "atv_q5_crossfit",
+   "para": "obj_melhorar_condicionamento"
+  },
+  {
+   "tipo": "ATENDE_OBJETIVO",
+   "de": "atv_q5_crossfit",
+   "para": "obj_perder_peso"
+  },
+  {
+   "tipo": "ATENDE_OBJETIVO",
+   "de": "atv_q5_hidroginastica",
+   "para": "obj_reduzir_estresse"
+  },
+  {
+   "tipo": "ATENDE_OBJETIVO",
+   "de": "atv_q5_musculacao",
+   "para": "obj_perder_peso"
+  },
+  {
+   "tipo": "ATENDE_OBJETIVO",
+   "de": "atv_q5_natacao",
+   "para": "obj_perder_peso"
+  },
+  {
+   "tipo": "ATENDE_OBJETIVO",
+   "de": "atv_q5_natacao",
+   "para": "obj_reduzir_estresse"
+  },
+  {
+   "tipo": "ATENDE_OBJETIVO",
+   "de": "atv_q5_pilates",
+   "para": "obj_ganhar_forca"
+  },
+  {
+   "tipo": "ATENDE_OBJETIVO",
+   "de": "atv_q5_yoga",
+   "para": "obj_reduzir_estresse"
+  },
+  {
+   "tipo": "COMBINA_COM",
+   "de": "atv_q5_corrida",
+   "para": "atv_q5_alongamento"
+  },
+  {
+   "tipo": "COMBINA_COM",
+   "de": "atv_q5_musculacao",
+   "para": "atv_q5_caminhada"
+  },
+  {
+   "tipo": "EXIGE_EQUIPAMENTO",
+   "de": "atv_q5_alongamento",
+   "para": "eqp_tapete"
+  },
+  {
+   "tipo": "EXIGE_EQUIPAMENTO",
+   "de": "atv_q5_caminhada",
+   "para": "eqp_tenis_corrida"
+  },
+  {
+   "tipo": "EXIGE_EQUIPAMENTO",
+   "de": "atv_q5_ciclismo",
+   "para": "eqp_bicicleta"
+  },
+  {
+   "tipo": "EXIGE_EQUIPAMENTO",
+   "de": "atv_q5_corrida",
+   "para": "eqp_tenis_corrida"
+  },
+  {
+   "tipo": "EXIGE_EQUIPAMENTO",
+   "de": "atv_q5_musculacao",
+   "para": "eqp_halteres"
+  },
+  {
+   "tipo": "EXIGE_EQUIPAMENTO",
+   "de": "atv_q5_yoga",
+   "para": "eqp_tapete"
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_q5_alongamento",
+   "para": "cls_flexibilidade"
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_q5_caminhada",
+   "para": "cls_aerobica"
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_q5_ciclismo",
+   "para": "cls_aerobica"
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_q5_corrida",
+   "para": "cls_aerobica"
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_q5_crossfit",
+   "para": "cls_forca"
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_q5_hidroginastica",
+   "para": "cls_aerobica"
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_q5_musculacao",
+   "para": "cls_forca"
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_q5_natacao",
+   "para": "cls_aerobica"
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_q5_pilates",
+   "para": "cls_flexibilidade"
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "atv_q5_yoga",
+   "para": "cls_flexibilidade"
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "loc_academia",
+   "para": "cls_local_fechado"
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "loc_casa",
+   "para": "cls_local_fechado"
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "loc_parque",
+   "para": "cls_local_aberto"
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "loc_piscina",
+   "para": "cls_local_aquatico"
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "res_hipertensao",
+   "para": "cls_restricao_cardiaca"
+  },
+  {
+   "tipo": "INSTANCIA_DE",
+   "de": "res_lesao_joelho",
+   "para": "cls_restricao_articular"
+  },
+  {
+   "tipo": "NIVEL_MINIMO",
+   "de": "atv_q5_alongamento",
+   "para": "niv_iniciante"
+  },
+  {
+   "tipo": "NIVEL_MINIMO",
+   "de": "atv_q5_caminhada",
+   "para": "niv_iniciante"
+  },
+  {
+   "tipo": "NIVEL_MINIMO",
+   "de": "atv_q5_ciclismo",
+   "para": "niv_iniciante"
+  },
+  {
+   "tipo": "NIVEL_MINIMO",
+   "de": "atv_q5_corrida",
+   "para": "niv_intermediario"
+  },
+  {
+   "tipo": "NIVEL_MINIMO",
+   "de": "atv_q5_crossfit",
+   "para": "niv_avancado"
+  },
+  {
+   "tipo": "NIVEL_MINIMO",
+   "de": "atv_q5_hidroginastica",
+   "para": "niv_iniciante"
+  },
+  {
+   "tipo": "NIVEL_MINIMO",
+   "de": "atv_q5_musculacao",
+   "para": "niv_iniciante"
+  },
+  {
+   "tipo": "NIVEL_MINIMO",
+   "de": "atv_q5_natacao",
+   "para": "niv_iniciante"
+  },
+  {
+   "tipo": "NIVEL_MINIMO",
+   "de": "atv_q5_pilates",
+   "para": "niv_iniciante"
+  },
+  {
+   "tipo": "NIVEL_MINIMO",
+   "de": "atv_q5_yoga",
+   "para": "niv_iniciante"
+  },
+  {
+   "tipo": "POSSUI_EQUIPAMENTO",
+   "de": "usr_ana",
+   "para": "eqp_tapete"
+  },
+  {
+   "tipo": "POSSUI_EQUIPAMENTO",
+   "de": "usr_ana",
+   "para": "eqp_tenis_corrida"
+  },
+  {
+   "tipo": "POSSUI_EQUIPAMENTO",
+   "de": "usr_bruno",
+   "para": "eqp_halteres"
+  },
+  {
+   "tipo": "POSSUI_EQUIPAMENTO",
+   "de": "usr_carla",
+   "para": "eqp_tapete"
+  },
+  {
+   "tipo": "PREFERE_LOCAL",
+   "de": "usr_ana",
+   "para": "loc_parque"
+  },
+  {
+   "tipo": "PREFERE_LOCAL",
+   "de": "usr_bruno",
+   "para": "loc_academia"
+  },
+  {
+   "tipo": "PREFERE_LOCAL",
+   "de": "usr_carla",
+   "para": "loc_piscina"
+  },
+  {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_q5_alongamento",
+   "para": "loc_casa"
+  },
+  {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_q5_caminhada",
+   "para": "loc_parque"
+  },
+  {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_q5_ciclismo",
+   "para": "loc_parque"
+  },
+  {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_q5_corrida",
+   "para": "loc_parque"
+  },
+  {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_q5_crossfit",
+   "para": "loc_academia"
+  },
+  {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_q5_hidroginastica",
+   "para": "loc_piscina"
+  },
+  {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_q5_musculacao",
+   "para": "loc_academia"
+  },
+  {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_q5_natacao",
+   "para": "loc_piscina"
+  },
+  {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_q5_pilates",
+   "para": "loc_academia"
+  },
+  {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_q5_yoga",
+   "para": "loc_casa"
+  },
+  {
+   "tipo": "REALIZADA_EM",
+   "de": "atv_q5_yoga",
+   "para": "loc_parque"
+  },
+  {
+   "tipo": "TEM_IMPACTO",
+   "de": "atv_q5_alongamento",
+   "para": "imp_baixo"
+  },
+  {
+   "tipo": "TEM_IMPACTO",
+   "de": "atv_q5_caminhada",
+   "para": "imp_baixo"
+  },
+  {
+   "tipo": "TEM_IMPACTO",
+   "de": "atv_q5_ciclismo",
+   "para": "imp_baixo"
+  },
+  {
+   "tipo": "TEM_IMPACTO",
+   "de": "atv_q5_corrida",
+   "para": "imp_alto"
+  },
+  {
+   "tipo": "TEM_IMPACTO",
+   "de": "atv_q5_crossfit",
+   "para": "imp_alto"
+  },
+  {
+   "tipo": "TEM_IMPACTO",
+   "de": "atv_q5_hidroginastica",
+   "para": "imp_baixo"
+  },
+  {
+   "tipo": "TEM_IMPACTO",
+   "de": "atv_q5_musculacao",
+   "para": "imp_baixo"
+  },
+  {
+   "tipo": "TEM_IMPACTO",
+   "de": "atv_q5_natacao",
+   "para": "imp_baixo"
+  },
+  {
+   "tipo": "TEM_IMPACTO",
+   "de": "atv_q5_pilates",
+   "para": "imp_baixo"
+  },
+  {
+   "tipo": "TEM_IMPACTO",
+   "de": "atv_q5_yoga",
+   "para": "imp_baixo"
+  },
+  {
+   "tipo": "TEM_NIVEL",
+   "de": "usr_ana",
+   "para": "niv_iniciante"
+  },
+  {
+   "tipo": "TEM_NIVEL",
+   "de": "usr_bruno",
+   "para": "niv_avancado"
+  },
+  {
+   "tipo": "TEM_NIVEL",
+   "de": "usr_carla",
+   "para": "niv_intermediario"
+  },
+  {
+   "tipo": "TEM_OBJETIVO",
+   "de": "usr_ana",
+   "para": "obj_perder_peso"
+  },
+  {
+   "tipo": "TEM_OBJETIVO",
+   "de": "usr_ana",
+   "para": "obj_reduzir_estresse"
+  },
+  {
+   "tipo": "TEM_OBJETIVO",
+   "de": "usr_bruno",
+   "para": "obj_ganhar_forca"
+  },
+  {
+   "tipo": "TEM_OBJETIVO",
+   "de": "usr_bruno",
+   "para": "obj_melhorar_condicionamento"
+  },
+  {
+   "tipo": "TEM_OBJETIVO",
+   "de": "usr_carla",
+   "para": "obj_melhorar_condicionamento"
+  },
+  {
+   "tipo": "TEM_OBJETIVO",
+   "de": "usr_carla",
+   "para": "obj_melhorar_flexibilidade"
+  },
+  {
+   "tipo": "TEM_RESTRICAO",
+   "de": "usr_ana",
+   "para": "res_lesao_joelho"
+  }
+ ]
+}

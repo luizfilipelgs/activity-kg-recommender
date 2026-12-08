@@ -1,0 +1,594 @@
+{
+ "descricao": "Classes, hierarquia (SUBCLASSE_DE), definições (classes definidas, regra R1), conhecimento de classe (regra R3) e disjunções (V3). Cada item traz os perfis em que vale.",
+ "fontes": {
+  "Q5": "Lista 2, Questão 5 — ontologia OWL 2 (Owlready2 + HermiT)",
+  "Q5 (ilustrativa)": "Axioma da Q5 sem fonte clínica — conhecimento ilustrativo",
+  "OMS 2020": "Bull FC et al. WHO 2020 guidelines on physical activity and sedentary behaviour. Br J Sports Med. 2020;54(24):1451–1462",
+  "Compendium 2024": "Herrmann SD et al. 2024 Adult Compendium of Physical Activities. J Sport Health Sci. 2024;13(1):6–12",
+  "modelagem": "Decisão de modelagem deste projeto",
+  "ilustrativa": "Conhecimento ilustrativo, sem fonte clínica",
+  "marcacao": "Marcação por palavra-chave (seed/marcacao.yaml)",
+  "ficticio": "Dado sintético gerado com semente fixa"
+ },
+ "classes": [
+  {
+   "id": "cls_aerobica",
+   "nome": "AtividadeAerobica",
+   "definida": false,
+   "fonte": "Q5",
+   "perfis": [
+    "q5",
+    "completo"
+   ]
+  },
+  {
+   "id": "cls_alto_impacto",
+   "nome": "AtividadeAltoImpacto",
+   "definida": true,
+   "fonte": "Q5",
+   "perfis": [
+    "q5",
+    "completo"
+   ],
+   "defRotulo": "Atividade",
+   "defRel": "TEM_IMPACTO",
+   "defTipo": "temValor",
+   "descricao": "Definida (equivalent_to) na Q5: Atividade and temImpacto value Alto",
+   "defValor": "imp_alto"
+  },
+  {
+   "id": "cls_aquatica",
+   "nome": "AtividadeAquatica",
+   "definida": true,
+   "fonte": "Q5",
+   "perfis": [
+    "q5",
+    "completo"
+   ],
+   "defRotulo": "Atividade",
+   "defRel": "REALIZADA_EM",
+   "defTipo": "algumValorDe",
+   "defClasse": "cls_local_aquatico",
+   "descricao": "Definida (equivalent_to) na Q5: Atividade and realizadaEm some LocalAquatico"
+  },
+  {
+   "id": "cls_baixo_impacto",
+   "nome": "AtividadeBaixoImpacto",
+   "definida": true,
+   "fonte": "Q5",
+   "perfis": [
+    "q5",
+    "completo"
+   ],
+   "defRotulo": "Atividade",
+   "defRel": "TEM_IMPACTO",
+   "defTipo": "temValor",
+   "descricao": "Definida (equivalent_to) na Q5: Atividade and temImpacto value Baixo",
+   "defValor": "imp_baixo"
+  },
+  {
+   "id": "cls_cardio",
+   "nome": "AtividadeCardio",
+   "definida": true,
+   "perfis": [
+    "completo"
+   ],
+   "defTipo": "algumaClasseEMet",
+   "defRotulo": "Atividade",
+   "defClasses": [
+    "cls_aerobica",
+    "cls_esportiva"
+   ],
+   "defMin": 3.0,
+   "fonte": "OMS 2020",
+   "descricao": "(AtividadeAerobica or AtividadeEsportiva) and MET ≥ 3"
+  },
+  {
+   "id": "cls_cat_bicycling",
+   "nome": "Bicycling",
+   "definida": false,
+   "perfis": [
+    "completo"
+   ],
+   "fonte": "Compendium 2024",
+   "categoriaCompendium": "Bicycling",
+   "descricao": "Categoria 'Bicycling' do 2024 Adult Compendium"
+  },
+  {
+   "id": "cls_cat_conditioning_exercise",
+   "nome": "Conditioning Exercise",
+   "definida": false,
+   "perfis": [
+    "completo"
+   ],
+   "fonte": "Compendium 2024",
+   "categoriaCompendium": "Conditioning Exercise",
+   "descricao": "Categoria 'Conditioning Exercise' do 2024 Adult Compendium"
+  },
+  {
+   "id": "cls_cat_dancing",
+   "nome": "Dancing",
+   "definida": false,
+   "perfis": [
+    "completo"
+   ],
+   "fonte": "Compendium 2024",
+   "categoriaCompendium": "Dancing",
+   "descricao": "Categoria 'Dancing' do 2024 Adult Compendium"
+  },
+  {
+   "id": "cls_cat_running",
+   "nome": "Running",
+   "definida": false,
+   "perfis": [
+    "completo"
+   ],
+   "fonte": "Compendium 2024",
+   "categoriaCompendium": "Running",
+   "descricao": "Categoria 'Running' do 2024 Adult Compendium"
+  },
+  {
+   "id": "cls_cat_sports",
+   "nome": "Sports",
+   "definida": false,
+   "perfis": [
+    "completo"
+   ],
+   "fonte": "Compendium 2024",
+   "categoriaCompendium": "Sports",
+   "descricao": "Categoria 'Sports' do 2024 Adult Compendium"
+  },
+  {
+   "id": "cls_cat_walking",
+   "nome": "Walking",
+   "definida": false,
+   "perfis": [
+    "completo"
+   ],
+   "fonte": "Compendium 2024",
+   "categoriaCompendium": "Walking",
+   "descricao": "Categoria 'Walking' do 2024 Adult Compendium"
+  },
+  {
+   "id": "cls_cat_water_activities",
+   "nome": "Water Activities",
+   "definida": false,
+   "perfis": [
+    "completo"
+   ],
+   "fonte": "Compendium 2024",
+   "categoriaCompendium": "Water Activities",
+   "descricao": "Categoria 'Water Activities' do 2024 Adult Compendium"
+  },
+  {
+   "id": "cls_cat_winter_activities",
+   "nome": "Winter Activities",
+   "definida": false,
+   "perfis": [
+    "completo"
+   ],
+   "fonte": "Compendium 2024",
+   "categoriaCompendium": "Winter Activities",
+   "descricao": "Categoria 'Winter Activities' do 2024 Adult Compendium"
+  },
+  {
+   "id": "cls_esportiva",
+   "nome": "AtividadeEsportiva",
+   "definida": false,
+   "perfis": [
+    "completo"
+   ],
+   "fonte": "modelagem"
+  },
+  {
+   "id": "cls_flexibilidade",
+   "nome": "AtividadeFlexibilidade",
+   "definida": false,
+   "fonte": "Q5",
+   "perfis": [
+    "q5",
+    "completo"
+   ]
+  },
+  {
+   "id": "cls_forca",
+   "nome": "AtividadeForca",
+   "definida": false,
+   "fonte": "Q5",
+   "perfis": [
+    "q5",
+    "completo"
+   ]
+  },
+  {
+   "id": "cls_leve",
+   "nome": "AtividadeLeve",
+   "definida": true,
+   "perfis": [
+    "completo"
+   ],
+   "defMin": 0.0,
+   "defMax": 3.0,
+   "descricao": "MET < 3",
+   "defTipo": "faixaMet",
+   "defRotulo": "Atividade",
+   "fonte": "Compendium 2024"
+  },
+  {
+   "id": "cls_local_aberto",
+   "nome": "LocalAberto",
+   "definida": false,
+   "fonte": "Q5",
+   "perfis": [
+    "q5",
+    "completo"
+   ]
+  },
+  {
+   "id": "cls_local_aquatico",
+   "nome": "LocalAquatico",
+   "definida": false,
+   "fonte": "Q5",
+   "perfis": [
+    "q5",
+    "completo"
+   ]
+  },
+  {
+   "id": "cls_local_fechado",
+   "nome": "LocalFechado",
+   "definida": false,
+   "fonte": "Q5",
+   "perfis": [
+    "q5",
+    "completo"
+   ]
+  },
+  {
+   "id": "cls_moderada",
+   "nome": "AtividadeModerada",
+   "definida": true,
+   "perfis": [
+    "completo"
+   ],
+   "defMin": 3.0,
+   "defMax": 6.0,
+   "descricao": "3 ≤ MET < 6",
+   "defTipo": "faixaMet",
+   "defRotulo": "Atividade",
+   "fonte": "Compendium 2024"
+  },
+  {
+   "id": "cls_muito_vigorosa",
+   "nome": "AtividadeMuitoVigorosa",
+   "definida": true,
+   "perfis": [
+    "completo"
+   ],
+   "defMin": 9.0,
+   "descricao": "MET ≥ 9",
+   "defTipo": "faixaMet",
+   "defRotulo": "Atividade",
+   "fonte": "Compendium 2024"
+  },
+  {
+   "id": "cls_para_iniciante",
+   "nome": "AtividadeParaIniciante",
+   "definida": true,
+   "fonte": "Q5",
+   "perfis": [
+    "q5",
+    "completo"
+   ],
+   "defRotulo": "Atividade",
+   "defRel": "NIVEL_MINIMO",
+   "defTipo": "temValor",
+   "descricao": "Definida (equivalent_to) na Q5: Atividade and nivelMinimo value Iniciante",
+   "defValor": "niv_iniciante"
+  },
+  {
+   "id": "cls_restricao_articular",
+   "nome": "RestricaoArticular",
+   "definida": false,
+   "fonte": "Q5",
+   "perfis": [
+    "q5",
+    "completo"
+   ]
+  },
+  {
+   "id": "cls_restricao_cardiaca",
+   "nome": "RestricaoCardiaca",
+   "definida": false,
+   "fonte": "Q5",
+   "perfis": [
+    "q5",
+    "completo"
+   ]
+  },
+  {
+   "id": "cls_usuario_com_restricao_articular",
+   "nome": "UsuarioComRestricaoArticular",
+   "definida": true,
+   "fonte": "Q5",
+   "perfis": [
+    "q5",
+    "completo"
+   ],
+   "defRotulo": "Usuario",
+   "defRel": "TEM_RESTRICAO",
+   "defTipo": "algumValorDe",
+   "defClasse": "cls_restricao_articular",
+   "descricao": "Definida (equivalent_to) na Q5: Usuario and temRestricao some RestricaoArticular"
+  },
+  {
+   "id": "cls_usuario_iniciante",
+   "nome": "UsuarioIniciante",
+   "definida": true,
+   "fonte": "Q5",
+   "perfis": [
+    "q5",
+    "completo"
+   ],
+   "defRotulo": "Usuario",
+   "defRel": "TEM_NIVEL",
+   "defTipo": "temValor",
+   "descricao": "Definida (equivalent_to) na Q5: Usuario and temNivel value Iniciante",
+   "defValor": "niv_iniciante"
+  },
+  {
+   "id": "cls_vigorosa",
+   "nome": "AtividadeVigorosa",
+   "definida": true,
+   "perfis": [
+    "completo"
+   ],
+   "defMin": 6.0,
+   "descricao": "MET ≥ 6",
+   "defTipo": "faixaMet",
+   "defRotulo": "Atividade",
+   "fonte": "Compendium 2024"
+  }
+ ],
+ "subclasses": [
+  {
+   "de": "cls_local_aquatico",
+   "para": "cls_local_fechado",
+   "perfis": [
+    "q5",
+    "completo"
+   ]
+  },
+  {
+   "de": "cls_cat_bicycling",
+   "para": "cls_aerobica",
+   "perfis": [
+    "completo"
+   ]
+  },
+  {
+   "de": "cls_cat_dancing",
+   "para": "cls_aerobica",
+   "perfis": [
+    "completo"
+   ]
+  },
+  {
+   "de": "cls_cat_running",
+   "para": "cls_aerobica",
+   "perfis": [
+    "completo"
+   ]
+  },
+  {
+   "de": "cls_cat_sports",
+   "para": "cls_esportiva",
+   "perfis": [
+    "completo"
+   ]
+  },
+  {
+   "de": "cls_cat_walking",
+   "para": "cls_aerobica",
+   "perfis": [
+    "completo"
+   ]
+  },
+  {
+   "de": "cls_cat_water_activities",
+   "para": "cls_aerobica",
+   "perfis": [
+    "completo"
+   ]
+  },
+  {
+   "de": "cls_cat_winter_activities",
+   "para": "cls_aerobica",
+   "perfis": [
+    "completo"
+   ]
+  },
+  {
+   "de": "cls_muito_vigorosa",
+   "para": "cls_vigorosa",
+   "perfis": [
+    "completo"
+   ]
+  }
+ ],
+ "conhecimento": [
+  {
+   "classe": "cls_aerobica",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_melhorar_condicionamento",
+   "perfis": [
+    "q5"
+   ],
+   "fonte": "Q5"
+  },
+  {
+   "classe": "cls_forca",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_ganhar_forca",
+   "perfis": [
+    "q5",
+    "completo"
+   ],
+   "fonte": "Q5"
+  },
+  {
+   "classe": "cls_flexibilidade",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_melhorar_flexibilidade",
+   "perfis": [
+    "q5",
+    "completo"
+   ],
+   "fonte": "Q5"
+  },
+  {
+   "classe": "cls_alto_impacto",
+   "tipo": "CONTRAINDICADA_PARA",
+   "para": "res_lesao_joelho",
+   "perfis": [
+    "q5",
+    "completo"
+   ],
+   "fonte": "Q5 (ilustrativa)"
+  },
+  {
+   "classe": "cls_cardio",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_melhorar_condicionamento",
+   "fonte": "OMS 2020",
+   "perfis": [
+    "completo"
+   ]
+  },
+  {
+   "classe": "cls_moderada",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_perder_peso",
+   "fonte": "modelagem",
+   "perfis": [
+    "completo"
+   ]
+  },
+  {
+   "classe": "cls_vigorosa",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_perder_peso",
+   "fonte": "modelagem",
+   "perfis": [
+    "completo"
+   ]
+  },
+  {
+   "classe": "cls_flexibilidade",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_reduzir_estresse",
+   "fonte": "modelagem",
+   "perfis": [
+    "completo"
+   ]
+  },
+  {
+   "classe": "cls_cat_walking",
+   "tipo": "ATENDE_OBJETIVO",
+   "para": "obj_reduzir_estresse",
+   "fonte": "modelagem",
+   "perfis": [
+    "completo"
+   ]
+  },
+  {
+   "classe": "cls_leve",
+   "tipo": "NIVEL_MINIMO",
+   "para": "niv_iniciante",
+   "fonte": "modelagem",
+   "perfis": [
+    "completo"
+   ]
+  },
+  {
+   "classe": "cls_moderada",
+   "tipo": "NIVEL_MINIMO",
+   "para": "niv_iniciante",
+   "fonte": "modelagem",
+   "perfis": [
+    "completo"
+   ]
+  },
+  {
+   "classe": "cls_vigorosa",
+   "tipo": "NIVEL_MINIMO",
+   "para": "niv_intermediario",
+   "fonte": "modelagem",
+   "perfis": [
+    "completo"
+   ]
+  },
+  {
+   "classe": "cls_muito_vigorosa",
+   "tipo": "NIVEL_MINIMO",
+   "para": "niv_avancado",
+   "fonte": "modelagem",
+   "perfis": [
+    "completo"
+   ]
+  },
+  {
+   "classe": "cls_muito_vigorosa",
+   "tipo": "CONTRAINDICADA_PARA",
+   "para": "res_hipertensao",
+   "fonte": "ilustrativa",
+   "perfis": [
+    "completo"
+   ]
+  }
+ ],
+ "disjuncoes": [
+  {
+   "de": "cls_local_aberto",
+   "para": "cls_local_fechado",
+   "perfis": [
+    "q5",
+    "completo"
+   ],
+   "fonte": "Q5"
+  },
+  {
+   "de": "cls_baixo_impacto",
+   "para": "cls_alto_impacto",
+   "perfis": [
+    "q5",
+    "completo"
+   ],
+   "fonte": "Q5"
+  },
+  {
+   "de": "cls_leve",
+   "para": "cls_moderada",
+   "perfis": [
+    "completo"
+   ],
+   "fonte": "Compendium 2024"
+  },
+  {
+   "de": "cls_leve",
+   "para": "cls_vigorosa",
+   "perfis": [
+    "completo"
+   ],
+   "fonte": "Compendium 2024"
+  },
+  {
+   "de": "cls_moderada",
+   "para": "cls_vigorosa",
+   "perfis": [
+    "completo"
+   ],
+   "fonte": "Compendium 2024"
+  }
+ ]
+}

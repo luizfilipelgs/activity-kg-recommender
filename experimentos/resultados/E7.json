@@ -1,0 +1,579 @@
+{
+ "q5": {
+  "motor": {
+   "iteracoes": 2,
+   "total_criados": 62,
+   "ms_total": 43.91,
+   "por_regra": {
+    "R1": {
+     "criados": 22,
+     "ms": 16.82
+    },
+    "R2": {
+     "criados": 1,
+     "ms": 3.21
+    },
+    "R3": {
+     "criados": 12,
+     "ms": 11.23
+    },
+    "R4": {
+     "criados": 2,
+     "ms": 4.11
+    },
+    "R5": {
+     "criados": 25,
+     "ms": 4.19
+    },
+    "R6": {
+     "criados": 0,
+     "ms": 2.54
+    }
+   }
+  },
+  "usr_ana": {
+   "nome": "Ana",
+   "candidatas": 8,
+   "descartadas": 2,
+   "motivos_descarte": {
+    "contraindicada para Lesão no joelho (R3 via AtividadeAltoImpacto)": 2
+   },
+   "top": [
+    {
+     "nome": "Caminhada",
+     "score": 5,
+     "intensidade": null,
+     "componentes": {
+      "similares": 0,
+      "objetivos": 4,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 1
+     },
+     "plano": null
+    },
+    {
+     "nome": "Natação",
+     "score": 4,
+     "intensidade": null,
+     "componentes": {
+      "similares": 0,
+      "objetivos": 4,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 0
+     },
+     "plano": null
+    },
+    {
+     "nome": "Yoga",
+     "score": 3,
+     "intensidade": null,
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 1
+     },
+     "plano": null
+    },
+    {
+     "nome": "Ciclismo",
+     "score": 2.5,
+     "intensidade": null,
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": -0.5,
+      "combina": 0,
+      "local": 1
+     },
+     "plano": null
+    },
+    {
+     "nome": "Hidroginástica",
+     "score": 2,
+     "intensidade": null,
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 0
+     },
+     "plano": null
+    }
+   ],
+   "similares": []
+  },
+  "usr_bruno": {
+   "nome": "Bruno",
+   "candidatas": 8,
+   "descartadas": 0,
+   "motivos_descarte": {},
+   "top": [
+    {
+     "nome": "Crossfit",
+     "score": 5,
+     "intensidade": null,
+     "componentes": {
+      "similares": 0,
+      "objetivos": 4,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 1
+     },
+     "plano": null
+    },
+    {
+     "nome": "Musculação",
+     "score": 3,
+     "intensidade": null,
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 1
+     },
+     "plano": null
+    },
+    {
+     "nome": "Pilates",
+     "score": 3,
+     "intensidade": null,
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 1
+     },
+     "plano": null
+    },
+    {
+     "nome": "Hidroginástica",
+     "score": 2,
+     "intensidade": null,
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 0
+     },
+     "plano": null
+    },
+    {
+     "nome": "Natação",
+     "score": 2,
+     "intensidade": null,
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 0
+     },
+     "plano": null
+    }
+   ],
+   "similares": []
+  },
+  "usr_carla": {
+   "nome": "Carla",
+   "candidatas": 9,
+   "descartadas": 1,
+   "motivos_descarte": {
+    "exige nível Avançado (declarada via None)": 1
+   },
+   "top": [
+    {
+     "nome": "Hidroginástica",
+     "score": 3,
+     "intensidade": null,
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 1
+     },
+     "plano": null
+    },
+    {
+     "nome": "Natação",
+     "score": 3,
+     "intensidade": null,
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 1
+     },
+     "plano": null
+    },
+    {
+     "nome": "Alongamento",
+     "score": 2,
+     "intensidade": null,
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 0
+     },
+     "plano": null
+    },
+    {
+     "nome": "Pilates",
+     "score": 2,
+     "intensidade": null,
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 0
+     },
+     "plano": null
+    },
+    {
+     "nome": "Yoga",
+     "score": 2,
+     "intensidade": null,
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 0
+     },
+     "plano": null
+    }
+   ],
+   "similares": []
+  }
+ },
+ "completo": {
+  "motor": {
+   "iteracoes": 3,
+   "total_criados": 17073,
+   "ms_total": 388.09,
+   "por_regra": {
+    "R1": {
+     "criados": 1956,
+     "ms": 76.98
+    },
+    "R2": {
+     "criados": 527,
+     "ms": 13.6
+    },
+    "R3": {
+     "criados": 2137,
+     "ms": 53.93
+    },
+    "R4": {
+     "criados": 2,
+     "ms": 5.32
+    },
+    "R5": {
+     "criados": 12201,
+     "ms": 211.74
+    },
+    "R6": {
+     "criados": 250,
+     "ms": 24.3
+    }
+   }
+  },
+  "usr_ana": {
+   "nome": "Ana",
+   "candidatas": 585,
+   "descartadas": 372,
+   "motivos_descarte": {
+    "exige nível Intermediário (R3 via AtividadeVigorosa)": 166,
+    "exige nível Avançado (R3 via AtividadeMuitoVigorosa)": 124,
+    "contraindicada para Lesão no joelho (R3 via AtividadeAltoImpacto)": 82
+   },
+   "top": [
+    {
+     "nome": "Walking for pleasure (Taylor Code 010)",
+     "score": 5.2,
+     "intensidade": "Moderada",
+     "componentes": {
+      "similares": 0.2,
+      "objetivos": 4,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 1
+     },
+     "plano": [
+      150,
+      300
+     ]
+    },
+    {
+     "nome": "Hiking or walking at a normal pace through fields and hillsides, no load",
+     "score": 5,
+     "intensidade": "Moderada",
+     "componentes": {
+      "similares": 0,
+      "objetivos": 4,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 1
+     },
+     "plano": [
+      150,
+      300
+     ]
+    },
+    {
+     "nome": "Tai chi, qi gong, general",
+     "score": 4.2,
+     "intensidade": "Moderada",
+     "componentes": {
+      "similares": 0.2,
+      "objetivos": 4,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 0
+     },
+     "plano": [
+      150,
+      300
+     ]
+    },
+    {
+     "nome": "Yoga, Hot",
+     "score": 4,
+     "intensidade": "Moderada",
+     "componentes": {
+      "similares": 0,
+      "objetivos": 4,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 0
+     },
+     "plano": [
+      150,
+      300
+     ]
+    },
+    {
+     "nome": "Lawn bowling, bocce ball, outdoor",
+     "score": 3,
+     "intensidade": "Moderada",
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 1
+     },
+     "plano": [
+      150,
+      300
+     ]
+    }
+   ],
+   "similares": [
+    "Bicycling, <10 mph, leisure, to work or for pleasure (Taylor Code 115)",
+    "Rowing, stationary ergometer, general, <100 watts, moderate effort",
+    "Yoga, Hatha"
+   ]
+  },
+  "usr_bruno": {
+   "nome": "Bruno",
+   "candidatas": 560,
+   "descartadas": 0,
+   "motivos_descarte": {},
+   "top": [
+    {
+     "nome": "Circuit training, body weight exercises",
+     "score": 5,
+     "intensidade": "Vigorosa",
+     "componentes": {
+      "similares": 0,
+      "objetivos": 4,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 1
+     },
+     "plano": [
+      75,
+      150
+     ]
+    },
+    {
+     "nome": "Water aerobics, water calisthenics, general",
+     "score": 4.4,
+     "intensidade": "Moderada",
+     "componentes": {
+      "similares": 0.4,
+      "objetivos": 4,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 0
+     },
+     "plano": [
+      150,
+      300
+     ]
+    },
+    {
+     "nome": "Calisthenics (e.g., pushups, sit ups, pull-ups, lunges), moderate effort",
+     "score": 4.2,
+     "intensidade": "Moderada",
+     "componentes": {
+      "similares": 0.2,
+      "objetivos": 4,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 0
+     },
+     "plano": [
+      150,
+      300
+     ]
+    },
+    {
+     "nome": "Ballet, modern, or jazz general, rehearsal or class",
+     "score": 3,
+     "intensidade": "Moderada",
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 1
+     },
+     "plano": [
+      150,
+      300
+     ]
+    },
+    {
+     "nome": "Cheerleading, gymnastic moves, competitive",
+     "score": 3,
+     "intensidade": "Vigorosa",
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 1
+     },
+     "plano": [
+      75,
+      150
+     ]
+    }
+   ],
+   "similares": [
+    "Water aerobics, water calisthenics, general",
+    "Body weight resistance exercises (e.g., squat, lunge, push-up, crunch), general",
+    "Calisthenics (e.g., pushups, sit ups, pull-ups, lunges), moderate effort"
+   ]
+  },
+  "usr_carla": {
+   "nome": "Carla",
+   "candidatas": 566,
+   "descartadas": 180,
+   "motivos_descarte": {
+    "exige nível Avançado (R3 via AtividadeMuitoVigorosa)": 180
+   },
+   "top": [
+    {
+     "nome": "Tai chi, qi gong, general",
+     "score": 4.2,
+     "intensidade": "Moderada",
+     "componentes": {
+      "similares": 0.2,
+      "objetivos": 4,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 0
+     },
+     "plano": [
+      150,
+      300
+     ]
+    },
+    {
+     "nome": "Tai chi chuan, Yang style",
+     "score": 4,
+     "intensidade": "Vigorosa",
+     "componentes": {
+      "similares": 0,
+      "objetivos": 4,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 0
+     },
+     "plano": [
+      75,
+      150
+     ]
+    },
+    {
+     "nome": "Aquatic cycling, 100 W, 40-50 RPM",
+     "score": 3,
+     "intensidade": "Vigorosa",
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 1
+     },
+     "plano": [
+      75,
+      150
+     ]
+    },
+    {
+     "nome": "Swimming breaststroke, recreational",
+     "score": 3,
+     "intensidade": "Moderada",
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 1
+     },
+     "plano": [
+      150,
+      300
+     ]
+    },
+    {
+     "nome": "Water aerobics, water calisthenics, water exercise",
+     "score": 3,
+     "intensidade": "Moderada",
+     "componentes": {
+      "similares": 0,
+      "objetivos": 2,
+      "equipamento": 0,
+      "combina": 0,
+      "local": 1
+     },
+     "plano": [
+      150,
+      300
+     ]
+    }
+   ],
+   "similares": [
+    "Tai chi, qi gong, general",
+    "Yoga, General",
+    "Yoga, Hatha"
+   ]
+  }
+ }
+}
