@@ -1,5 +1,5 @@
 """Recomendador no perfil completo e similaridade (etapa 7)."""
-from app import recomendador
+from app import db, recomendador
 
 
 def _imp(atividade_id):
@@ -73,3 +73,15 @@ def test_arestas_marcadas_por_origem(base_completo):
     origens = {a["origem"] for x in r["recomendadas"] for a in x["arestas"]}
     assert {"declarada", "marcacao", "inferida"} <= origens
     assert r["subgrafo"]["nodes"] and r["subgrafo"]["edges"]
+
+
+def test_perfil_temporario_nao_entra_na_similaridade_de_outros(base_completo):
+    """Um perfil montado na interface não pode mudar a recomendação de outro usuário."""
+    antes = recomendador.recomendar(usuario="usr_ana")
+    recomendador.recomendar(perfil={"nivel": "niv_iniciante", "objetivos": ["obj_perder_peso"],
+                                    "praticas": ["atv_17160", "atv_02175"]})
+    depois = recomendador.recomendar(usuario="usr_ana")
+    assert [(r["atividade"], r["score"]) for r in depois["recomendadas"]] == \
+           [(r["atividade"], r["score"]) for r in antes["recomendadas"]]
+    assert db.consulta("MATCH (:Usuario {id:'usr_ana'})-[:SIMILAR_A]->(v:Usuario {temporario:true}) "
+                       "RETURN count(v) AS n", nome="t")[0]["n"] == 0

@@ -201,7 +201,7 @@ scripts/restaurar_grafo.sh cypher
 ```
 
 Os dois modos substituem a base atual (o modo `cypher` também apaga constraints e índices antes de recriá-los). Os
-arquivos versionados em `export/` são o perfil `completo` com o motor executado: 698 nós, 19.631 arestas, das quais
+arquivos versionados em `export/` são o perfil `completo` com o motor executado: 698 nós, 19.051 arestas, das quais
 17.073 inferidas. Os dois caminhos de restauração foram conferidos contra essa base (mesmas contagens por rótulo e tipo
 de aresta, mesmas constraints e a mesma recomendação para a Ana).
 
