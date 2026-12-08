@@ -202,6 +202,14 @@ Ou, a partir do Cypher:
 scripts/restaurar_grafo.sh cypher
 ```
 
+Os dois modos substituem a base atual (o modo `cypher` também apaga constraints e índices antes de recriá-los). Os
+arquivos versionados em `export/` são o perfil `completo` com o motor executado: 698 nós, 19.631 arestas, das quais
+17.073 inferidas. Os dois caminhos de restauração foram conferidos contra essa base (mesmas contagens por rótulo e tipo
+de aresta, mesmas constraints e a mesma recomendação para a Ana).
+
+Depois do experimento de escala (E6), recrie o volume antes de exportar (`docker compose down -v && docker compose up -d`): o dump carrega o espaço que as milhões de arestas
+apagadas deixaram no armazenamento (409 MB contra 1,4 MB).
+
 ## Fontes
 
 - Herrmann SD et al. *2024 Adult Compendium of Physical Activities: a third update of the energy costs of human
