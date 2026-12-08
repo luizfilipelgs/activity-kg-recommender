@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import { api, ROTULO_COMPONENTE } from "../api";
 import type { Catalogo, Filtros, Item, Pesos, Usuario } from "../tipos";
 
+/** Valor do seletor de usuário para começar um perfil do zero. */
+export const NOVO_PERFIL = "__novo__";
+
 export type FormPerfil = {
   nome: string;
   nivel: string;
@@ -20,6 +23,7 @@ type Props = {
   form: FormPerfil;
   onForm: (f: FormPerfil) => void;
   modificado: boolean;
+  novo: boolean;
   onRestaurar: () => void;
   pesos: Pesos;
   onPesos: (p: Pesos) => void;
@@ -108,6 +112,7 @@ export function PainelPerfil(p: Props) {
       <div className="bloco">
         <label htmlFor="usuario" className="rotulo">Usuário</label>
         <select id="usuario" value={p.selecionado} onChange={(e) => p.onUsuario(e.target.value)}>
+          <option value={NOVO_PERFIL}>Novo perfil (em branco)</option>
           <optgroup label="Da Q5">
             {daQ5.map((u) => (
               <option key={u.id} value={u.id}>{u.nome}, {u.idade}</option>
@@ -121,7 +126,24 @@ export function PainelPerfil(p: Props) {
             </optgroup>
           )}
         </select>
-        {p.modificado ? (
+        {p.novo ? (
+          <>
+            <label htmlFor="nome-perfil" className="rotulo pequeno">Nome</label>
+            <input
+              id="nome-perfil"
+              type="text"
+              value={form.nome}
+              maxLength={60}
+              onChange={(e) => set("nome", e.target.value)}
+            />
+            <p className="estado-perfil modificado">
+              Perfil novo: vira um usuário temporário no grafo e o motor roda só para ele. Marque ao menos um objetivo.{" "}
+              {p.modificado && (
+                <button type="button" className="link" onClick={p.onRestaurar}>Limpar</button>
+              )}
+            </p>
+          </>
+        ) : p.modificado ? (
           <p className="estado-perfil modificado">
             Perfil modificado: vira um usuário temporário no grafo e o motor roda só para ele.{" "}
             <button type="button" className="link" onClick={p.onRestaurar}>Voltar ao original</button>

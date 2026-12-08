@@ -51,6 +51,8 @@ Se a porta 3000 estiver ocupada, troque `WEB_PORT` no `.env`. As portas são pub
    com código, MET, intensidade (R1) e plano semanal da OMS (moderada 150–300 min, vigorosa 75–150 min).
 6. **Mudar o perfil na hora.** Tire a *Lesão no joelho* e suba o nível para *Avançado*: o perfil vira um usuário
    temporário, o motor roda só para ele e o ranking muda (aparecem as vigorosas e as de alto impacto).
+   Para montar um perfil do zero, escolha *Novo perfil (em branco)* no topo da lista de usuários, dê um nome e marque
+   ao menos um objetivo.
 7. **Similares.** A lista *Similares* mostra atividades praticadas por usuários com Jaccard ≥ 0,2 (regra R6), com
    o caminho `Usuario → SIMILAR_A → Usuario → PRATICA → Atividade`.
 8. **Inconsistência.** Aba *Base* → *Injetar inconsistência*: a atividade de teste com impacto Baixo e Alto entra no

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "./api";
 import type { Catalogo, Filtros, Pesos, Resposta, Trace, Usuario } from "./tipos";
-import { PainelPerfil, type FormPerfil } from "./componentes/PainelPerfil";
+import { NOVO_PERFIL, PainelPerfil, type FormPerfil } from "./componentes/PainelPerfil";
 import { Recomendacoes } from "./componentes/Recomendacoes";
 import { Grafo } from "./componentes/Grafo";
 import { Abas } from "./componentes/Abas";
@@ -21,6 +21,16 @@ function formDoUsuario(u: Usuario): FormPerfil {
   };
 }
 
+const FORM_EM_BRANCO: FormPerfil = {
+  nome: "Meu perfil",
+  nivel: "niv_iniciante",
+  objetivos: [],
+  restricoes: [],
+  locais: [],
+  equipamentos: [],
+  praticas: [],
+};
+
 const igual = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 export default function App() {
@@ -39,11 +49,14 @@ export default function App() {
   const [trace, setTrace] = useState<Trace | null>(null);
   const [versaoBase, setVersaoBase] = useState(0);
   const pedidoAtual = useRef(0);
+  const selecionadoRef = useRef(selecionado);
+  selecionadoRef.current = selecionado;
 
+  const novo = selecionado === NOVO_PERFIL;
   const usuarioBase = usuarios.find((u) => u.id === selecionado) ?? null;
   const modificado = useMemo(
-    () => !!form && !!usuarioBase && !igual(formDoUsuario(usuarioBase), form),
-    [form, usuarioBase],
+    () => !!form && (novo ? !igual(FORM_EM_BRANCO, form) : !!usuarioBase && !igual(formDoUsuario(usuarioBase), form)),
+    [form, usuarioBase, novo],
   );
 
   // Carrega catálogo e usuários (e de novo a cada troca de seed)
@@ -52,7 +65,14 @@ export default function App() {
       const [c, us] = await Promise.all([api.get<Catalogo>("/catalogo"), api.get<Usuario[]>("/usuarios")]);
       setCatalogo(c);
       setUsuarios(us);
-      const alvo = us.find((u) => u.id === selecionado) ?? us[0];
+      // Perfil novo: recomeça em branco (os ids do catálogo mudam entre os perfis do seed)
+      if (selecionadoRef.current === NOVO_PERFIL) {
+        setForm({ ...FORM_EM_BRANCO });
+        api.get<Trace>("/motor/trace").then(setTrace).catch(() => setTrace(null));
+        setErro(null);
+        return;
+      }
+      const alvo = us.find((u) => u.id === selecionadoRef.current) ?? us[0];
       if (alvo) {
         setSelecionado(alvo.id);
         setForm(formDoUsuario(alvo));
@@ -71,15 +91,15 @@ export default function App() {
 
   // Recalcula a recomendação a cada mudança (espera de 300 ms)
   useEffect(() => {
-    if (!form || !usuarioBase) return;
+    if (!form || (!usuarioBase && !novo)) return;
     const id = ++pedidoAtual.current;
     const t = setTimeout(async () => {
       setCarregando(true);
       const corpo = {
-        ...(modificado
+        ...(novo || modificado
           ? {
               perfil: {
-                nome: `${form.nome} (modificado)`,
+                nome: novo ? form.nome.trim() || FORM_EM_BRANCO.nome : `${form.nome} (modificado)`,
                 nivel: form.nivel,
                 objetivos: form.objetivos,
                 restricoes: form.restricoes,
@@ -107,12 +127,13 @@ export default function App() {
       }
     }, 300);
     return () => clearTimeout(t);
-  }, [form, pesos, filtros, modoQ5, limite, selecionado, modificado, usuarioBase]);
+  }, [form, pesos, filtros, modoQ5, limite, selecionado, modificado, usuarioBase, novo]);
 
   const escolherUsuario = (id: string) => {
     const u = usuarios.find((x) => x.id === id);
     setSelecionado(id);
-    if (u) setForm(formDoUsuario(u));
+    if (id === NOVO_PERFIL) setForm({ ...FORM_EM_BRANCO });
+    else if (u) setForm(formDoUsuario(u));
     setFoco(null);
   };
 
@@ -179,7 +200,8 @@ export default function App() {
               form={form}
               onForm={setForm}
               modificado={modificado}
-              onRestaurar={() => usuarioBase && setForm(formDoUsuario(usuarioBase))}
+              novo={novo}
+              onRestaurar={() => (novo ? setForm({ ...FORM_EM_BRANCO }) : usuarioBase && setForm(formDoUsuario(usuarioBase)))}
               pesos={pesos}
               onPesos={setPesos}
               filtros={filtros}
